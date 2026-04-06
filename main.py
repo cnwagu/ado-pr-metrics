@@ -1,5 +1,140 @@
+import argparse
+from pathlib import Path
+from typing import Any
+
+from pydantic import ValidationError
+
+from ado_client import (
+    AdoApiError,
+    list_active_and_completed_pull_requests_since,
+    list_pull_request_threads,
+    list_pull_requests_all_pages,
+    resolve_repository_id,
+)
+from config import Settings
+from metrics import MetricsResult, compute_metrics, pr_matches_creator_substrings
+from report import build_report_context, metrics_result_to_report_repo, render_report_html
+
+
+def _fmt_pct(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:.1f}%"
+
+
+def _print_repo_metrics(
+    repo_name: str,
+    m: MetricsResult,
+    abandoned_count: int,
+) -> None:
+    print()
+    print(f"Repository: {repo_name}")
+    print(f"  Total PRs: {m.total_prs}")
+    print(f"  Completed PRs: {m.completed_prs}")
+    print(f"  Abandoned PRs: {abandoned_count}")
+    print(
+        f"  Initial review within 20 min: {_fmt_pct(m.initial_review_within_20m_pct)} "
+        f"({m.initial_review_within_20m} / {m.initial_review_eligible} eligible)"
+    )
+    print(
+        f"  Completed within 2 hours: {_fmt_pct(m.completed_within_2h_pct)} "
+        f"({m.completed_within_2h} / {m.completed_prs} completed)"
+    )
+    print(
+        f"  Active PRs still inside 20 min window (excluded from initial-review %): "
+        f"{m.active_still_inside_20m_window}"
+    )
+
+
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Azure DevOps pull request metrics (AI challenge, author filter).",
+    )
+    parser.add_argument(
+        "--html",
+        metavar="PATH",
+        help="Write a self-contained HTML report to PATH after a successful run.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    print("Hello from ado-pr-metrics")
+    args = _parse_args()
+
+    try:
+        settings = Settings()
+    except ValidationError as e:
+        print("Invalid configuration (set env vars or use a .env file):")
+        print(e)
+        raise SystemExit(1) from e
+
+    substrings = settings.metrics_creator_substring_list
+    min_time = settings.metrics_min_time_iso
+    repo_rows: list[dict[str, Any]] = []
+
+    try:
+        print("AI challenge PR metrics (active + completed, author filter applied)")
+        print(f"  Organization: {settings.organization}")
+        print(f"  Project: {settings.project}")
+        print(f"  Since (UTC): {min_time}")
+        print(f"  Author substrings: {substrings!r}")
+
+        for repo_name in settings.repository_names:
+            repository_id = resolve_repository_id(settings, repo_name)
+            raw_prs = list_active_and_completed_pull_requests_since(
+                settings,
+                repository_id,
+                min_time_iso=min_time,
+            )
+            raw_abandoned = list_pull_requests_all_pages(
+                settings,
+                repository_id,
+                status="abandoned",
+                min_time_iso=min_time,
+            )
+            abandoned_count = sum(
+                1
+                for pr in raw_abandoned
+                if pr.get("status") == "abandoned"
+                and pr_matches_creator_substrings(pr, substrings)
+            )
+            prs = [
+                pr
+                for pr in raw_prs
+                if pr.get("status") in ("active", "completed")
+                and pr_matches_creator_substrings(pr, substrings)
+            ]
+
+            threads_by_pr_id: dict[int, list] = {}
+            for pr in prs:
+                pr_id = pr.get("pullRequestId")
+                if pr_id is None:
+                    continue
+                threads_by_pr_id[int(pr_id)] = list_pull_request_threads(
+                    settings,
+                    repository_id,
+                    int(pr_id),
+                )
+
+            m = compute_metrics(prs, threads_by_pr_id)
+            _print_repo_metrics(repo_name, m, abandoned_count)
+            repo_rows.append(metrics_result_to_report_repo(repo_name, m, abandoned_count))
+
+        if args.html:
+            context = build_report_context(
+                organization=settings.organization,
+                project=settings.project,
+                since_utc=min_time,
+                author_substrings=substrings,
+                repo_rows=repo_rows,
+            )
+            out = Path(args.html)
+            out.write_text(render_report_html(context), encoding="utf-8")
+            print()
+            print(f"Wrote HTML report: {out.resolve()}")
+    except AdoApiError as e:
+        print(e)
+        raise SystemExit(1) from e
 
 
 if __name__ == "__main__":

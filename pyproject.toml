@@ -1,0 +1,24 @@
+[project]
+name = "ado-pr-metrics"
+version = "0.1.0"
+description = "Azure DevOps PR metric visualization"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "pydantic-settings>=2.0",
+]
+
+[project.scripts]
+ado-pr-metrics = "main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "config", "ado_client", "metrics", "report"]
+packages = ["ado_pr_metrics"]
+
+[tool.setuptools.package-data]
+ado_pr_metrics = ["templates/*.j2"]

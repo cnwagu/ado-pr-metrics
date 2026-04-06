@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI challenge PR metrics</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1a1d21;
+      --muted: #5c6570;
+      --border: #d8dee6;
+      --accent: #0f6cbd;
+      --bar-track: #e8ecf1;
+      --bar-fill: #0f6cbd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121418;
+        --surface: #1c1f26;
+        --text: #e8eaed;
+        --muted: #9aa3ad;
+        --border: #343a45;
+        --accent: #4aa3ff;
+        --bar-track: #2a3038;
+        --bar-fill: #4aa3ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .wrap {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+    header {
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .meta {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .meta dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.35rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    dt {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    dd {
+      margin: 0;
+      word-break: break-word;
+    }
+    .repos {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    article.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      article.card { box-shadow: none; }
+    }
+    article.card h2 {
+      font-size: 1.1rem;
+      font-weight: 650;
+      margin: 0 0 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: 0.85rem 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .stat .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .metric-block {
+      margin-top: 0.85rem;
+    }
+    .metric-block h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.4rem;
+    }
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .pct {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .detail {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--bar-track);
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: var(--bar-fill);
+      min-width: 0;
+    }
+    .bar.na {
+      opacity: 0.35;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>AI challenge PR metrics</h1>
+      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
+      <div class="meta" role="region" aria-label="Report context">
+        <dl>
+          <dt>Organization</dt><dd>MidmarkEngineering</dd>
+          <dt>Project</dt><dd>NGO</dd>
+          <dt>Since (UTC)</dt><dd>2026-03-01T00:00:00Z</dd>
+          <dt>Author substrings</dt><dd>Shami, Micah</dd>
+        </dl>
+      </div>
+    </header>
+
+    <section class="repos" aria-label="Metrics by repository">
+      
+      <article class="card">
+        <h2>Value_Plus_Unit_Application_081-10035-00</h2>
+        <div class="grid">
+          <div class="stat">
+            <span class="label">Total PRs</span>
+            <span class="value">4</span>
+          </div>
+          <div class="stat">
+            <span class="label">Completed</span>
+            <span class="value">3</span>
+          </div>
+          <div class="stat">
+            <span class="label">Abandoned</span>
+            <span class="value">13</span>
+          </div>
+          <div class="stat">
+            <span class="label">Active &lt; 20 min window</span>
+            <span class="value">0</span>
+          </div>
+        </div>
+
+        <div class="metric-block">
+          <h3>Initial review within 20 minutes</h3>
+          <div class="metric-row">
+            <span class="pct">100.0%</span>
+            <span class="detail">(4 / 4 eligible)</span>
+          </div>
+          <div class="bar" role="presentation">
+            
+            <span style="width: 100.0%;"></span>
+            
+          </div>
+        </div>
+
+        <div class="metric-block">
+          <h3>Completed within 2 hours</h3>
+          <div class="metric-row">
+            <span class="pct">66.7%</span>
+            <span class="detail">(2 / 3 completed)</span>
+          </div>
+          <div class="bar" role="presentation">
+            
+            <span style="width: 66.66666666666667%;"></span>
+            
+          </div>
+        </div>
+      </article>
+      
+      <article class="card">
+        <h2>NGO_Display_081-10036-00</h2>
+        <div class="grid">
+          <div class="stat">
+            <span class="label">Total PRs</span>
+            <span class="value">6</span>
+          </div>
+          <div class="stat">
+            <span class="label">Completed</span>
+            <span class="value">4</span>
+          </div>
+          <div class="stat">
+            <span class="label">Abandoned</span>
+            <span class="value">16</span>
+          </div>
+          <div class="stat">
+            <span class="label">Active &lt; 20 min window</span>
+            <span class="value">0</span>
+          </div>
+        </div>
+
+        <div class="metric-block">
+          <h3>Initial review within 20 minutes</h3>
+          <div class="metric-row">
+            <span class="pct">100.0%</span>
+            <span class="detail">(6 / 6 eligible)</span>
+          </div>
+          <div class="bar" role="presentation">
+            
+            <span style="width: 100.0%;"></span>
+            
+          </div>
+        </div>
+
+        <div class="metric-block">
+          <h3>Completed within 2 hours</h3>
+          <div class="metric-row">
+            <span class="pct">50.0%</span>
+            <span class="detail">(2 / 4 completed)</span>
+          </div>
+          <div class="bar" role="presentation">
+            
+            <span style="width: 50.0%;"></span>
+            
+          </div>
+        </div>
+      </article>
+      
+    </section>
+
+    <footer>
+      Generated 2026-04-06 02:15:32 UTC
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+ado_client.py
+config.py
+main.py
+metrics.py
+pyproject.toml
+report.py
+ado_pr_metrics/__init__.py
+ado_pr_metrics.egg-info/PKG-INFO
+ado_pr_metrics.egg-info/SOURCES.txt
+ado_pr_metrics.egg-info/dependency_links.txt
+ado_pr_metrics.egg-info/entry_points.txt
+ado_pr_metrics.egg-info/requires.txt
+ado_pr_metrics.egg-info/top_level.txt
+ado_pr_metrics/templates/report.html.j2
