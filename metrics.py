@@ -48,21 +48,6 @@ def first_non_author_comment_time(
     return earliest
 
 
-def reviewer_thread_count(threads: list[dict[str, Any]], author_id: str | None) -> int:
-    """Threads that include at least one non-author comment with a parseable published time."""
-    n = 0
-    for thread in threads:
-        for comment in thread.get("comments") or []:
-            aid = (comment.get("author") or {}).get("id")
-            if author_id is not None and aid == author_id:
-                continue
-            if parse_ado_datetime(comment.get("publishedDate")) is None:
-                continue
-            n += 1
-            break
-    return n
-
-
 @dataclass(frozen=True)
 class MetricsResult:
     total_prs: int
@@ -78,8 +63,6 @@ class MetricsResult:
     initial_review_incl_abandoned_pct: float | None
     avg_initial_review_minutes: float | None
     avg_initial_review_sample_count: int
-    avg_review_rounds: float | None
-    review_rounds_pr_count: int
 
 
 def compute_metrics(
@@ -184,8 +167,6 @@ def compute_metrics(
     ]
     sum_initial_review_minutes = 0.0
     initial_review_samples = 0
-    sum_review_rounds = 0
-    review_rounds_pr_count = 0
     for pr in merged:
         pr_id = pr.get("pullRequestId")
         if pr_id is None:
@@ -193,8 +174,6 @@ def compute_metrics(
         threads = threads_by_pr_id.get(int(pr_id), [])
         created_by = (pr.get("createdBy") or {}).get("id")
         created = parse_ado_datetime(pr.get("creationDate"))
-        review_rounds_pr_count += 1
-        sum_review_rounds += reviewer_thread_count(threads, created_by)
         if created is None:
             continue
         first_outside = first_non_author_comment_time(threads, created_by)
@@ -210,12 +189,6 @@ def compute_metrics(
     else:
         avg_initial = sum_initial_review_minutes / initial_review_samples
 
-    avg_rounds: float | None
-    if review_rounds_pr_count == 0:
-        avg_rounds = None
-    else:
-        avg_rounds = sum_review_rounds / review_rounds_pr_count
-
     return MetricsResult(
         total_prs=total,
         completed_prs=completed_count,
@@ -230,6 +203,4 @@ def compute_metrics(
         initial_review_incl_abandoned_pct=pct_incl_abandoned,
         avg_initial_review_minutes=avg_initial,
         avg_initial_review_sample_count=initial_review_samples,
-        avg_review_rounds=avg_rounds,
-        review_rounds_pr_count=review_rounds_pr_count,
     )

@@ -28,12 +28,6 @@ def _fmt_avg_minutes(value: float | None) -> str:
     return f"{value:.1f} min"
 
 
-def _fmt_avg_rounds(value: float | None) -> str:
-    if value is None:
-        return "n/a"
-    return f"{value:.2f}"
-
-
 def _print_repo_metrics(
     repo_name: str,
     m: MetricsResult,
@@ -68,11 +62,6 @@ def _print_repo_metrics(
         f"{_fmt_avg_minutes(m.avg_initial_review_minutes)} "
         f"({m.avg_initial_review_sample_count} PRs with ≥1 reviewer comment)"
     )
-    print(
-        f"  Avg review rounds (threads w/ reviewer comment, same scope): "
-        f"{_fmt_avg_rounds(m.avg_review_rounds)} "
-        f"({m.review_rounds_pr_count} PRs; 0 if no reviewer threads)"
-    )
 
 
 def _parse_args() -> argparse.Namespace:
@@ -99,13 +88,14 @@ def main() -> None:
 
     substrings = settings.metrics_creator_substring_list
     min_time = settings.metrics_min_time_iso
+    since_display = settings.metrics_since.isoformat()
     repo_rows: list[dict[str, Any]] = []
 
     try:
         print("AI challenge PR metrics (active + completed, author filter applied)")
         print(f"  Organization: {settings.organization}")
         print(f"  Project: {settings.project}")
-        print(f"  Since (UTC): {min_time}")
+        print(f"  Since (UTC): {since_display}")
         print(f"  Author substrings: {substrings!r}")
 
         for repo_name in settings.repository_names:
@@ -167,7 +157,7 @@ def main() -> None:
             context = build_report_context(
                 organization=settings.organization,
                 project=settings.project,
-                since_utc=min_time,
+                since_utc=since_display,
                 author_substrings=substrings,
                 repo_rows=repo_rows,
             )

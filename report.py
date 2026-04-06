@@ -20,12 +20,6 @@ def _fmt_avg_minutes(value: float | None) -> str:
     return f"{value:.1f} min"
 
 
-def _fmt_avg_rounds(value: float | None) -> str:
-    if value is None:
-        return "n/a"
-    return f"{value:.2f}"
-
-
 def _bar_width_pct(value: float | None) -> float | None:
     if value is None:
         return None
@@ -65,11 +59,6 @@ def metrics_result_to_report_repo(
         "avg_initial_review_detail": (
             f"{m.avg_initial_review_sample_count} PRs with ≥1 reviewer comment "
             f"(active, completed, abandoned)"
-        ),
-        "avg_review_rounds_display": _fmt_avg_rounds(m.avg_review_rounds),
-        "avg_review_rounds_detail": (
-            f"mean threads with reviewer activity / {m.review_rounds_pr_count} PRs "
-            f"(0 rounds if none)"
         ),
     }
 

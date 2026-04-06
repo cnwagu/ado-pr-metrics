@@ -309,10 +309,6 @@
 
           <div class="metric-block">
             <h3>Initial review within 20 minutes (incl. abandoned)</h3>
-            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
-              Same rules as above for active and completed PRs, plus abandoned PRs that have at least one reviewer comment.
-              Abandoned PRs with no reviewer comment are not counted.
-            </p>
             <div class="metric-row">
               <span class="pct">{{ repo.initial_review_incl_abandoned_pct_display }}</span>
               <span class="detail">({{ repo.initial_review_incl_abandoned_detail }})</span>
@@ -342,18 +338,6 @@
             <div class="metric-row">
               <span class="pct">{{ repo.avg_initial_review_display }}</span>
               <span class="detail">({{ repo.avg_initial_review_detail }})</span>
-            </div>
-          </div>
-
-          <div class="metric-block">
-            <h3>Avg review rounds</h3>
-            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
-              Mean count of discussion threads that include at least one reviewer comment (not Git push iterations).
-              Averaged over all filtered PRs including abandoned; PRs with no reviewer threads count as 0 rounds.
-            </p>
-            <div class="metric-row">
-              <span class="pct">{{ repo.avg_review_rounds_display }}</span>
-              <span class="detail">({{ repo.avg_review_rounds_detail }})</span>
             </div>
           </div>
         </div>
