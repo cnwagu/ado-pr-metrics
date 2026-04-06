@@ -22,6 +22,18 @@ def _fmt_pct(value: float | None) -> str:
     return f"{value:.1f}%"
 
 
+def _fmt_avg_minutes(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:.1f} min"
+
+
+def _fmt_avg_rounds(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:.2f}"
+
+
 def _print_repo_metrics(
     repo_name: str,
     m: MetricsResult,
@@ -37,12 +49,29 @@ def _print_repo_metrics(
         f"({m.initial_review_within_20m} / {m.initial_review_eligible} eligible)"
     )
     print(
+        f"  Initial review within 20 min (incl. abandoned w/ review): "
+        f"{_fmt_pct(m.initial_review_incl_abandoned_pct)} "
+        f"({m.initial_review_incl_abandoned_within_20m} / "
+        f"{m.initial_review_incl_abandoned_eligible} eligible; "
+        f"abandoned with no reviewer comment excluded)"
+    )
+    print(
         f"  Completed within 2 hours: {_fmt_pct(m.completed_within_2h_pct)} "
         f"({m.completed_within_2h} / {m.completed_prs} completed)"
     )
     print(
         f"  Active PRs still inside 20 min window (excluded from initial-review %): "
         f"{m.active_still_inside_20m_window}"
+    )
+    print(
+        f"  Avg time to first reviewer comment (active+completed+abandoned): "
+        f"{_fmt_avg_minutes(m.avg_initial_review_minutes)} "
+        f"({m.avg_initial_review_sample_count} PRs with ≥1 reviewer comment)"
+    )
+    print(
+        f"  Avg review rounds (threads w/ reviewer comment, same scope): "
+        f"{_fmt_avg_rounds(m.avg_review_rounds)} "
+        f"({m.review_rounds_pr_count} PRs; 0 if no reviewer threads)"
     )
 
 
@@ -92,12 +121,13 @@ def main() -> None:
                 status="abandoned",
                 min_time_iso=min_time,
             )
-            abandoned_count = sum(
-                1
+            abandoned_prs = [
+                pr
                 for pr in raw_abandoned
                 if pr.get("status") == "abandoned"
                 and pr_matches_creator_substrings(pr, substrings)
-            )
+            ]
+            abandoned_count = len(abandoned_prs)
             prs = [
                 pr
                 for pr in raw_prs
@@ -115,8 +145,21 @@ def main() -> None:
                     repository_id,
                     int(pr_id),
                 )
+            for pr in abandoned_prs:
+                pr_id = pr.get("pullRequestId")
+                if pr_id is None:
+                    continue
+                threads_by_pr_id[int(pr_id)] = list_pull_request_threads(
+                    settings,
+                    repository_id,
+                    int(pr_id),
+                )
 
-            m = compute_metrics(prs, threads_by_pr_id)
+            m = compute_metrics(
+                prs,
+                threads_by_pr_id,
+                abandoned_pull_requests=abandoned_prs,
+            )
             _print_repo_metrics(repo_name, m, abandoned_count)
             repo_rows.append(metrics_result_to_report_repo(repo_name, m, abandoned_count))
 
@@ -129,6 +172,7 @@ def main() -> None:
                 repo_rows=repo_rows,
             )
             out = Path(args.html)
+            out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(render_report_html(context), encoding="utf-8")
             print()
             print(f"Wrote HTML report: {out.resolve()}")

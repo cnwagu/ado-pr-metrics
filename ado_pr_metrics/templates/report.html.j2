@@ -3,29 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI challenge PR metrics</title>
+  <title>AI Challenge PR Metrics</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
+      --page-bg: #ffffff;
+      --panel-blue: #1a3a5c;
+      --panel-blue-deep: #142d4a;
+      --card-white: #ffffff;
       --text: #1a1d21;
       --muted: #5c6570;
-      --border: #d8dee6;
+      --meta-on-blue: rgba(255, 255, 255, 0.92);
+      --meta-label-blue: rgba(255, 255, 255, 0.7);
+      --border-soft: #d8dee6;
       --accent: #0f6cbd;
       --bar-track: #e8ecf1;
       --bar-fill: #0f6cbd;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121418;
-        --surface: #1c1f26;
-        --text: #e8eaed;
-        --muted: #9aa3ad;
-        --border: #343a45;
-        --accent: #4aa3ff;
-        --bar-track: #2a3038;
-        --bar-fill: #4aa3ff;
-      }
     }
     * { box-sizing: border-box; }
     body {
@@ -34,98 +26,170 @@
       font-size: 15px;
       line-height: 1.5;
       color: var(--text);
-      background: var(--bg);
+      background: var(--page-bg);
     }
     .wrap {
-      max-width: 52rem;
+      max-width: 56rem;
       margin: 0 auto;
-      padding: 1.75rem 1.25rem 3rem;
+      padding: 1.5rem 1.25rem 2.5rem;
     }
-    header {
-      margin-bottom: 1.75rem;
+    .page-header {
+      margin-bottom: 1.25rem;
     }
-    h1 {
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .header-logo {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+    .brand-logo {
+      display: block;
+      height: 2.25rem;
+      width: auto;
+      max-width: 9rem;
+      object-fit: contain;
+    }
+    .brand-fallback {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--panel-blue);
+      letter-spacing: 0.02em;
+    }
+    .header-title {
       font-size: 1.5rem;
       font-weight: 650;
       letter-spacing: -0.02em;
-      margin: 0 0 0.35rem;
+      margin: 0;
+      text-align: center;
+      color: var(--text);
     }
     .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-    .meta {
-      margin-top: 1rem;
-      padding: 1rem 1.1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .meta dl {
-      margin: 0;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.35rem 1.25rem;
       font-size: 0.9rem;
+      margin: 0.35rem 0 0;
+      text-align: center;
     }
-    dt {
-      margin: 0;
-      color: var(--muted);
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 1.15rem;
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .meta-bar[role="region"] {
+      margin-top: 1rem;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.65rem 1.35rem;
+    }
+    .meta-item {
+      font-size: 0.88rem;
+      color: var(--meta-on-blue);
+    }
+    .meta-item .meta-label {
+      color: var(--meta-label-blue);
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+    .meta-item .meta-value {
       font-weight: 500;
-    }
-    dd {
-      margin: 0;
       word-break: break-word;
+    }
+    .header-report-date {
+      justify-self: end;
+      align-self: start;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 0.15rem;
     }
     .repos {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.35rem;
+      margin-top: 1.35rem;
     }
-    article.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem 1.25rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    .repo-panel {
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      border-radius: 14px;
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
-    @media (prefers-color-scheme: dark) {
-      article.card { box-shadow: none; }
-    }
-    article.card h2 {
-      font-size: 1.1rem;
+    .repo-title {
+      font-size: 1.05rem;
       font-weight: 650;
       margin: 0 0 1rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
+      color: #fff;
+      letter-spacing: -0.01em;
     }
-    .grid {
+    .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-      gap: 0.85rem 1.25rem;
-      margin-bottom: 1.1rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
     }
-    .stat {
+    @media (max-width: 40rem) {
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 22rem) {
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .kpi-card {
+      background: var(--card-white);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      min-height: 4.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      justify-content: center;
+      gap: 0.2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
-    .stat .label {
-      font-size: 0.78rem;
+    .kpi-card .label {
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
       font-weight: 600;
+      line-height: 1.25;
     }
-    .stat .value {
+    .kpi-card .value {
       font-size: 1.35rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .other-metrics {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 1rem 1.1rem 1.15rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .metric-block {
       margin-top: 0.85rem;
+    }
+    .other-metrics > .metric-block:first-of-type {
+      margin-top: 0;
     }
     .metric-block h3 {
       font-size: 0.82rem;
@@ -171,75 +235,126 @@
       opacity: 0.35;
     }
     footer {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      margin-top: 1.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
       font-size: 0.82rem;
       color: var(--muted);
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>AI challenge PR metrics</h1>
-      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
-      <div class="meta" role="region" aria-label="Report context">
-        <dl>
-          <dt>Organization</dt><dd>{{ organization }}</dd>
-          <dt>Project</dt><dd>{{ project }}</dd>
-          <dt>Since (UTC)</dt><dd>{{ since_utc }}</dd>
-          <dt>Author substrings</dt><dd>{{ author_substrings | join(", ") }}</dd>
-        </dl>
+    <header class="page-header">
+      <div class="header-grid">
+        <div class="header-logo">
+          {% if logo_data_uri %}
+          <img class="brand-logo" src="{{ logo_data_uri|safe }}" alt="Midmark" width="120" height="36" />
+          {% else %}
+          <span class="brand-fallback">Midmark</span>
+          {% endif %}
+        </div>
+        <h1 class="header-title">AI Challenge PR Metrics</h1>
+        <time class="header-report-date" datetime="{{ report_date }}">{{ report_date }}</time>
       </div>
+      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
     </header>
+
+    <div class="meta-bar" role="region" aria-label="Report context">
+      <div class="meta-chips">
+        <span class="meta-item"><span class="meta-label">Organization</span><span class="meta-value">{{ organization }}</span></span>
+        <span class="meta-item"><span class="meta-label">Project</span><span class="meta-value">{{ project }}</span></span>
+        <span class="meta-item"><span class="meta-label">Since (UTC)</span><span class="meta-value">{{ since_utc }}</span></span>
+        <span class="meta-item"><span class="meta-label">Authors</span><span class="meta-value">{{ author_substrings | join(", ") }}</span></span>
+      </div>
+    </div>
 
     <section class="repos" aria-label="Metrics by repository">
       {% for repo in repos %}
-      <article class="card">
-        <h2>{{ repo.name }}</h2>
-        <div class="grid">
-          <div class="stat">
+      <article class="repo-panel">
+        <h2 class="repo-title">{{ repo.name }}</h2>
+        <div class="kpi-row">
+          <div class="kpi-card">
             <span class="label">Total PRs</span>
             <span class="value">{{ repo.total_prs }}</span>
           </div>
-          <div class="stat">
+          <div class="kpi-card">
             <span class="label">Completed</span>
             <span class="value">{{ repo.completed_prs }}</span>
           </div>
-          <div class="stat">
+          <div class="kpi-card">
             <span class="label">Abandoned</span>
             <span class="value">{{ repo.abandoned_count }}</span>
           </div>
-          <div class="stat">
+          <div class="kpi-card">
             <span class="label">Active &lt; 20 min window</span>
             <span class="value">{{ repo.active_still_inside_20m_window }}</span>
           </div>
         </div>
 
-        <div class="metric-block">
-          <h3>Initial review within 20 minutes</h3>
-          <div class="metric-row">
-            <span class="pct">{{ repo.initial_review_pct_display }}</span>
-            <span class="detail">({{ repo.initial_review_detail }})</span>
+        <div class="other-metrics">
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes</h3>
+            <div class="metric-row">
+              <span class="pct">{{ repo.initial_review_pct_display }}</span>
+              <span class="detail">({{ repo.initial_review_detail }})</span>
+            </div>
+            <div class="bar{% if repo.initial_review_bar_pct is none %} na{% endif %}" role="presentation">
+              {% if repo.initial_review_bar_pct is not none %}
+              <span style="width: {{ repo.initial_review_bar_pct }}%;"></span>
+              {% endif %}
+            </div>
           </div>
-          <div class="bar{% if repo.initial_review_bar_pct is none %} na{% endif %}" role="presentation">
-            {% if repo.initial_review_bar_pct is not none %}
-            <span style="width: {{ repo.initial_review_bar_pct }}%;"></span>
-            {% endif %}
-          </div>
-        </div>
 
-        <div class="metric-block">
-          <h3>Completed within 2 hours</h3>
-          <div class="metric-row">
-            <span class="pct">{{ repo.completed_2h_pct_display }}</span>
-            <span class="detail">({{ repo.completed_2h_detail }})</span>
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes (incl. abandoned)</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Same rules as above for active and completed PRs, plus abandoned PRs that have at least one reviewer comment.
+              Abandoned PRs with no reviewer comment are not counted.
+            </p>
+            <div class="metric-row">
+              <span class="pct">{{ repo.initial_review_incl_abandoned_pct_display }}</span>
+              <span class="detail">({{ repo.initial_review_incl_abandoned_detail }})</span>
+            </div>
+            <div class="bar{% if repo.initial_review_incl_abandoned_bar_pct is none %} na{% endif %}" role="presentation">
+              {% if repo.initial_review_incl_abandoned_bar_pct is not none %}
+              <span style="width: {{ repo.initial_review_incl_abandoned_bar_pct }}%;"></span>
+              {% endif %}
+            </div>
           </div>
-          <div class="bar{% if repo.completed_2h_bar_pct is none %} na{% endif %}" role="presentation">
-            {% if repo.completed_2h_bar_pct is not none %}
-            <span style="width: {{ repo.completed_2h_bar_pct }}%;"></span>
-            {% endif %}
+
+          <div class="metric-block">
+            <h3>Completed within 2 hours</h3>
+            <div class="metric-row">
+              <span class="pct">{{ repo.completed_2h_pct_display }}</span>
+              <span class="detail">({{ repo.completed_2h_detail }})</span>
+            </div>
+            <div class="bar{% if repo.completed_2h_bar_pct is none %} na{% endif %}" role="presentation">
+              {% if repo.completed_2h_bar_pct is not none %}
+              <span style="width: {{ repo.completed_2h_bar_pct }}%;"></span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg time to first reviewer comment</h3>
+            <div class="metric-row">
+              <span class="pct">{{ repo.avg_initial_review_display }}</span>
+              <span class="detail">({{ repo.avg_initial_review_detail }})</span>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg review rounds</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Mean count of discussion threads that include at least one reviewer comment (not Git push iterations).
+              Averaged over all filtered PRs including abandoned; PRs with no reviewer threads count as 0 rounds.
+            </p>
+            <div class="metric-row">
+              <span class="pct">{{ repo.avg_review_rounds_display }}</span>
+              <span class="detail">({{ repo.avg_review_rounds_detail }})</span>
+            </div>
           </div>
         </div>
       </article>
@@ -247,7 +362,7 @@
     </section>
 
     <footer>
-      Generated {{ generated_at_utc }}
+      ado-pr-metrics
     </footer>
   </div>
 </body>

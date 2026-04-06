@@ -21,4 +21,4 @@ py-modules = ["main", "config", "ado_client", "metrics", "report"]
 packages = ["ado_pr_metrics"]
 
 [tool.setuptools.package-data]
-ado_pr_metrics = ["templates/*.j2"]
+ado_pr_metrics = ["templates/*.j2", "static/*"]

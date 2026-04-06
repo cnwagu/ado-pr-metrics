@@ -3,29 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI challenge PR metrics</title>
+  <title>AI Challenge PR Metrics</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
+      --page-bg: #ffffff;
+      --panel-blue: #1a3a5c;
+      --panel-blue-deep: #142d4a;
+      --card-white: #ffffff;
       --text: #1a1d21;
       --muted: #5c6570;
-      --border: #d8dee6;
+      --meta-on-blue: rgba(255, 255, 255, 0.92);
+      --meta-label-blue: rgba(255, 255, 255, 0.7);
+      --border-soft: #d8dee6;
       --accent: #0f6cbd;
       --bar-track: #e8ecf1;
       --bar-fill: #0f6cbd;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121418;
-        --surface: #1c1f26;
-        --text: #e8eaed;
-        --muted: #9aa3ad;
-        --border: #343a45;
-        --accent: #4aa3ff;
-        --bar-track: #2a3038;
-        --bar-fill: #4aa3ff;
-      }
     }
     * { box-sizing: border-box; }
     body {
@@ -34,98 +26,170 @@
       font-size: 15px;
       line-height: 1.5;
       color: var(--text);
-      background: var(--bg);
+      background: var(--page-bg);
     }
     .wrap {
-      max-width: 52rem;
+      max-width: 56rem;
       margin: 0 auto;
-      padding: 1.75rem 1.25rem 3rem;
+      padding: 1.5rem 1.25rem 2.5rem;
     }
-    header {
-      margin-bottom: 1.75rem;
+    .page-header {
+      margin-bottom: 1.25rem;
     }
-    h1 {
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .header-logo {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+    .brand-logo {
+      display: block;
+      height: 2.25rem;
+      width: auto;
+      max-width: 9rem;
+      object-fit: contain;
+    }
+    .brand-fallback {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--panel-blue);
+      letter-spacing: 0.02em;
+    }
+    .header-title {
       font-size: 1.5rem;
       font-weight: 650;
       letter-spacing: -0.02em;
-      margin: 0 0 0.35rem;
+      margin: 0;
+      text-align: center;
+      color: var(--text);
     }
     .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-    .meta {
-      margin-top: 1rem;
-      padding: 1rem 1.1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .meta dl {
-      margin: 0;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.35rem 1.25rem;
       font-size: 0.9rem;
+      margin: 0.35rem 0 0;
+      text-align: center;
     }
-    dt {
-      margin: 0;
-      color: var(--muted);
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 1.15rem;
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .meta-bar[role="region"] {
+      margin-top: 1rem;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.65rem 1.35rem;
+    }
+    .meta-item {
+      font-size: 0.88rem;
+      color: var(--meta-on-blue);
+    }
+    .meta-item .meta-label {
+      color: var(--meta-label-blue);
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+    .meta-item .meta-value {
       font-weight: 500;
-    }
-    dd {
-      margin: 0;
       word-break: break-word;
+    }
+    .header-report-date {
+      justify-self: end;
+      align-self: start;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 0.15rem;
     }
     .repos {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.35rem;
+      margin-top: 1.35rem;
     }
-    article.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem 1.25rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    .repo-panel {
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      border-radius: 14px;
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
-    @media (prefers-color-scheme: dark) {
-      article.card { box-shadow: none; }
-    }
-    article.card h2 {
-      font-size: 1.1rem;
+    .repo-title {
+      font-size: 1.05rem;
       font-weight: 650;
       margin: 0 0 1rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
+      color: #fff;
+      letter-spacing: -0.01em;
     }
-    .grid {
+    .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-      gap: 0.85rem 1.25rem;
-      margin-bottom: 1.1rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
     }
-    .stat {
+    @media (max-width: 40rem) {
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 22rem) {
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .kpi-card {
+      background: var(--card-white);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      min-height: 4.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      justify-content: center;
+      gap: 0.2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
-    .stat .label {
-      font-size: 0.78rem;
+    .kpi-card .label {
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
       font-weight: 600;
+      line-height: 1.25;
     }
-    .stat .value {
+    .kpi-card .value {
       font-size: 1.35rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .other-metrics {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 1rem 1.1rem 1.15rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .metric-block {
       margin-top: 0.85rem;
+    }
+    .other-metrics > .metric-block:first-of-type {
+      margin-top: 0;
     }
     .metric-block h3 {
       font-size: 0.82rem;
@@ -171,123 +235,298 @@
       opacity: 0.35;
     }
     footer {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      margin-top: 1.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
       font-size: 0.82rem;
       color: var(--muted);
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>AI challenge PR metrics</h1>
-      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
-      <div class="meta" role="region" aria-label="Report context">
-        <dl>
-          <dt>Organization</dt><dd>MidmarkEngineering</dd>
-          <dt>Project</dt><dd>NGO</dd>
-          <dt>Since (UTC)</dt><dd>2026-03-01T00:00:00Z</dd>
-          <dt>Author substrings</dt><dd>Shami, Micah</dd>
-        </dl>
+    <header class="page-header">
+      <div class="header-grid">
+        <div class="header-logo">
+          
+          <img class="brand-logo" src="data:image/png;base64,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" alt="Midmark" width="120" height="36" />
+          
+        </div>
+        <h1 class="header-title">AI Challenge PR Metrics</h1>
+        <time class="header-report-date" datetime="2026-04-06">2026-04-06</time>
       </div>
+      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
     </header>
+
+    <div class="meta-bar" role="region" aria-label="Report context">
+      <div class="meta-chips">
+        <span class="meta-item"><span class="meta-label">Organization</span><span class="meta-value">MidmarkEngineering</span></span>
+        <span class="meta-item"><span class="meta-label">Project</span><span class="meta-value">NGO</span></span>
+        <span class="meta-item"><span class="meta-label">Since (UTC)</span><span class="meta-value">2026-03-01T00:00:00Z</span></span>
+        <span class="meta-item"><span class="meta-label">Authors</span><span class="meta-value">Shami, Micah</span></span>
+      </div>
+    </div>
 
     <section class="repos" aria-label="Metrics by repository">
       
-      <article class="card">
-        <h2>Value_Plus_Unit_Application_081-10035-00</h2>
-        <div class="grid">
-          <div class="stat">
+      <article class="repo-panel">
+        <h2 class="repo-title">NGO_Value_Plus_Engineering_Documentation</h2>
+        <div class="kpi-row">
+          <div class="kpi-card">
             <span class="label">Total PRs</span>
-            <span class="value">4</span>
+            <span class="value">22</span>
           </div>
-          <div class="stat">
+          <div class="kpi-card">
             <span class="label">Completed</span>
+            <span class="value">22</span>
+          </div>
+          <div class="kpi-card">
+            <span class="label">Abandoned</span>
             <span class="value">3</span>
           </div>
-          <div class="stat">
-            <span class="label">Abandoned</span>
-            <span class="value">13</span>
-          </div>
-          <div class="stat">
+          <div class="kpi-card">
             <span class="label">Active &lt; 20 min window</span>
             <span class="value">0</span>
           </div>
         </div>
 
-        <div class="metric-block">
-          <h3>Initial review within 20 minutes</h3>
-          <div class="metric-row">
-            <span class="pct">100.0%</span>
-            <span class="detail">(4 / 4 eligible)</span>
+        <div class="other-metrics">
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes</h3>
+            <div class="metric-row">
+              <span class="pct">40.9%</span>
+              <span class="detail">(9 / 22 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 40.90909090909091%;"></span>
+              
+            </div>
           </div>
-          <div class="bar" role="presentation">
-            
-            <span style="width: 100.0%;"></span>
-            
-          </div>
-        </div>
 
-        <div class="metric-block">
-          <h3>Completed within 2 hours</h3>
-          <div class="metric-row">
-            <span class="pct">66.7%</span>
-            <span class="detail">(2 / 3 completed)</span>
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes (incl. abandoned)</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Same rules as above for active and completed PRs, plus abandoned PRs that have at least one reviewer comment.
+              Abandoned PRs with no reviewer comment are not counted.
+            </p>
+            <div class="metric-row">
+              <span class="pct">36.0%</span>
+              <span class="detail">(9 / 25 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 36.0%;"></span>
+              
+            </div>
           </div>
-          <div class="bar" role="presentation">
-            
-            <span style="width: 66.66666666666667%;"></span>
-            
+
+          <div class="metric-block">
+            <h3>Completed within 2 hours</h3>
+            <div class="metric-row">
+              <span class="pct">45.5%</span>
+              <span class="detail">(10 / 22 completed)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 45.45454545454545%;"></span>
+              
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg time to first reviewer comment</h3>
+            <div class="metric-row">
+              <span class="pct">404.9 min</span>
+              <span class="detail">(24 PRs with ≥1 reviewer comment (active, completed, abandoned))</span>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg review rounds</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Mean count of discussion threads that include at least one reviewer comment (not Git push iterations).
+              Averaged over all filtered PRs including abandoned; PRs with no reviewer threads count as 0 rounds.
+            </p>
+            <div class="metric-row">
+              <span class="pct">11.72</span>
+              <span class="detail">(mean threads with reviewer activity / 25 PRs (0 rounds if none))</span>
+            </div>
           </div>
         </div>
       </article>
       
-      <article class="card">
-        <h2>NGO_Display_081-10036-00</h2>
-        <div class="grid">
-          <div class="stat">
+      <article class="repo-panel">
+        <h2 class="repo-title">Value_Plus_Unit_Application_081-10035-00</h2>
+        <div class="kpi-row">
+          <div class="kpi-card">
             <span class="label">Total PRs</span>
-            <span class="value">6</span>
-          </div>
-          <div class="stat">
-            <span class="label">Completed</span>
             <span class="value">4</span>
           </div>
-          <div class="stat">
-            <span class="label">Abandoned</span>
-            <span class="value">16</span>
+          <div class="kpi-card">
+            <span class="label">Completed</span>
+            <span class="value">3</span>
           </div>
-          <div class="stat">
+          <div class="kpi-card">
+            <span class="label">Abandoned</span>
+            <span class="value">13</span>
+          </div>
+          <div class="kpi-card">
             <span class="label">Active &lt; 20 min window</span>
             <span class="value">0</span>
           </div>
         </div>
 
-        <div class="metric-block">
-          <h3>Initial review within 20 minutes</h3>
-          <div class="metric-row">
-            <span class="pct">100.0%</span>
-            <span class="detail">(6 / 6 eligible)</span>
+        <div class="other-metrics">
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes</h3>
+            <div class="metric-row">
+              <span class="pct">100.0%</span>
+              <span class="detail">(4 / 4 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 100.0%;"></span>
+              
+            </div>
           </div>
-          <div class="bar" role="presentation">
-            
-            <span style="width: 100.0%;"></span>
-            
+
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes (incl. abandoned)</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Same rules as above for active and completed PRs, plus abandoned PRs that have at least one reviewer comment.
+              Abandoned PRs with no reviewer comment are not counted.
+            </p>
+            <div class="metric-row">
+              <span class="pct">76.5%</span>
+              <span class="detail">(13 / 17 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 76.47058823529412%;"></span>
+              
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Completed within 2 hours</h3>
+            <div class="metric-row">
+              <span class="pct">66.7%</span>
+              <span class="detail">(2 / 3 completed)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 66.66666666666667%;"></span>
+              
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg time to first reviewer comment</h3>
+            <div class="metric-row">
+              <span class="pct">34.8 min</span>
+              <span class="detail">(17 PRs with ≥1 reviewer comment (active, completed, abandoned))</span>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg review rounds</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Mean count of discussion threads that include at least one reviewer comment (not Git push iterations).
+              Averaged over all filtered PRs including abandoned; PRs with no reviewer threads count as 0 rounds.
+            </p>
+            <div class="metric-row">
+              <span class="pct">17.76</span>
+              <span class="detail">(mean threads with reviewer activity / 17 PRs (0 rounds if none))</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      
+      <article class="repo-panel">
+        <h2 class="repo-title">NGO_Display_081-10036-00</h2>
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <span class="label">Total PRs</span>
+            <span class="value">5</span>
+          </div>
+          <div class="kpi-card">
+            <span class="label">Completed</span>
+            <span class="value">4</span>
+          </div>
+          <div class="kpi-card">
+            <span class="label">Abandoned</span>
+            <span class="value">17</span>
+          </div>
+          <div class="kpi-card">
+            <span class="label">Active &lt; 20 min window</span>
+            <span class="value">0</span>
           </div>
         </div>
 
-        <div class="metric-block">
-          <h3>Completed within 2 hours</h3>
-          <div class="metric-row">
-            <span class="pct">50.0%</span>
-            <span class="detail">(2 / 4 completed)</span>
+        <div class="other-metrics">
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes</h3>
+            <div class="metric-row">
+              <span class="pct">100.0%</span>
+              <span class="detail">(5 / 5 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 100.0%;"></span>
+              
+            </div>
           </div>
-          <div class="bar" role="presentation">
-            
-            <span style="width: 50.0%;"></span>
-            
+
+          <div class="metric-block">
+            <h3>Initial review within 20 minutes (incl. abandoned)</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Same rules as above for active and completed PRs, plus abandoned PRs that have at least one reviewer comment.
+              Abandoned PRs with no reviewer comment are not counted.
+            </p>
+            <div class="metric-row">
+              <span class="pct">54.5%</span>
+              <span class="detail">(12 / 22 eligible)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 54.54545454545455%;"></span>
+              
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Completed within 2 hours</h3>
+            <div class="metric-row">
+              <span class="pct">50.0%</span>
+              <span class="detail">(2 / 4 completed)</span>
+            </div>
+            <div class="bar" role="presentation">
+              
+              <span style="width: 50.0%;"></span>
+              
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg time to first reviewer comment</h3>
+            <div class="metric-row">
+              <span class="pct">80.3 min</span>
+              <span class="detail">(22 PRs with ≥1 reviewer comment (active, completed, abandoned))</span>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <h3>Avg review rounds</h3>
+            <p class="detail" style="margin: 0 0 0.5rem; font-size: 0.85rem;">
+              Mean count of discussion threads that include at least one reviewer comment (not Git push iterations).
+              Averaged over all filtered PRs including abandoned; PRs with no reviewer threads count as 0 rounds.
+            </p>
+            <div class="metric-row">
+              <span class="pct">13.86</span>
+              <span class="detail">(mean threads with reviewer activity / 22 PRs (0 rounds if none))</span>
+            </div>
           </div>
         </div>
       </article>
@@ -295,7 +534,7 @@
     </section>
 
     <footer>
-      Generated 2026-04-06 02:15:32 UTC
+      ado-pr-metrics
     </footer>
   </div>
 </body>

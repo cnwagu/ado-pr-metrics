@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 from datetime import UTC, datetime
 from importlib.resources import files
 from typing import Any
@@ -11,6 +12,18 @@ def _fmt_pct(value: float | None) -> str:
     if value is None:
         return "n/a"
     return f"{value:.1f}%"
+
+
+def _fmt_avg_minutes(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:.1f} min"
+
+
+def _fmt_avg_rounds(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value:.2f}"
 
 
 def _bar_width_pct(value: float | None) -> float | None:
@@ -35,9 +48,29 @@ def metrics_result_to_report_repo(
             f"{m.initial_review_within_20m} / {m.initial_review_eligible} eligible"
         ),
         "initial_review_bar_pct": _bar_width_pct(m.initial_review_within_20m_pct),
+        "initial_review_incl_abandoned_pct_display": _fmt_pct(
+            m.initial_review_incl_abandoned_pct
+        ),
+        "initial_review_incl_abandoned_detail": (
+            f"{m.initial_review_incl_abandoned_within_20m} / "
+            f"{m.initial_review_incl_abandoned_eligible} eligible"
+        ),
+        "initial_review_incl_abandoned_bar_pct": _bar_width_pct(
+            m.initial_review_incl_abandoned_pct
+        ),
         "completed_2h_pct_display": _fmt_pct(m.completed_within_2h_pct),
         "completed_2h_detail": f"{m.completed_within_2h} / {m.completed_prs} completed",
         "completed_2h_bar_pct": _bar_width_pct(m.completed_within_2h_pct),
+        "avg_initial_review_display": _fmt_avg_minutes(m.avg_initial_review_minutes),
+        "avg_initial_review_detail": (
+            f"{m.avg_initial_review_sample_count} PRs with ≥1 reviewer comment "
+            f"(active, completed, abandoned)"
+        ),
+        "avg_review_rounds_display": _fmt_avg_rounds(m.avg_review_rounds),
+        "avg_review_rounds_detail": (
+            f"mean threads with reviewer activity / {m.review_rounds_pr_count} PRs "
+            f"(0 rounds if none)"
+        ),
     }
 
 
@@ -49,14 +82,31 @@ def build_report_context(
     author_substrings: list[str],
     repo_rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
+    now_utc = datetime.now(UTC)
     return {
-        "generated_at_utc": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "generated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "report_date": now_utc.strftime("%Y-%m-%d"),
         "organization": organization,
         "project": project,
         "since_utc": since_utc,
         "author_substrings": author_substrings,
         "repos": repo_rows,
     }
+
+
+def _logo_data_uri() -> str | None:
+    root = files("ado_pr_metrics")
+    logo = root.joinpath("static", "midmark-logo.png")
+    try:
+        if not logo.is_file():
+            return None
+        data = logo.read_bytes()
+    except OSError:
+        return None
+    if not data:
+        return None
+    b64 = base64.standard_b64encode(data).decode("ascii")
+    return f"data:image/png;base64,{b64}"
 
 
 def render_report_html(context: dict[str, Any]) -> str:
@@ -73,4 +123,7 @@ def render_report_html(context: dict[str, Any]) -> str:
     source = tpl.read_text(encoding="utf-8")
     env = Environment(autoescape=True)
     template = env.from_string(source)
-    return template.render(**context)
+    ctx = dict(context)
+    if "logo_data_uri" not in ctx:
+        ctx["logo_data_uri"] = _logo_data_uri()
+    return template.render(**ctx)
