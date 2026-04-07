@@ -12,8 +12,20 @@ from ado_client import (
     resolve_repository_id,
 )
 from config import Settings
-from metrics import MetricsResult, compute_metrics, pr_matches_creator_substrings
-from report import build_report_context, metrics_result_to_report_repo, render_report_html
+from datetime import UTC, datetime
+
+from metrics import (
+    MetricsResult,
+    compute_metrics,
+    parse_ado_datetime,
+    pr_matches_creator_substrings,
+)
+from report import (
+    build_report_context,
+    metrics_result_to_report_repo,
+    pull_request_row_for_report,
+    render_report_html,
+)
 
 
 def _fmt_pct(value: float | None) -> str:
@@ -151,7 +163,32 @@ def main() -> None:
                 abandoned_pull_requests=abandoned_prs,
             )
             _print_repo_metrics(repo_name, m, abandoned_count)
-            repo_rows.append(metrics_result_to_report_repo(repo_name, m, abandoned_count))
+
+            def _pr_sort_ts(p: dict[str, Any]) -> datetime:
+                dt = parse_ado_datetime(p.get("creationDate"))
+                if dt is None:
+                    return datetime.min.replace(tzinfo=UTC)
+                return dt
+
+            combined_prs = [p for p in (*prs, *abandoned_prs) if p.get("pullRequestId") is not None]
+            combined_prs.sort(key=_pr_sort_ts, reverse=True)
+            pr_summaries = [
+                pull_request_row_for_report(
+                    p,
+                    organization=settings.organization,
+                    project=settings.project,
+                    repository_name=repo_name,
+                )
+                for p in combined_prs
+            ]
+            repo_rows.append(
+                metrics_result_to_report_repo(
+                    repo_name,
+                    m,
+                    abandoned_count,
+                    pull_requests=pr_summaries,
+                )
+            )
 
         if args.html:
             context = build_report_context(

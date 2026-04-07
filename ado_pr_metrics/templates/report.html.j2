@@ -31,10 +31,10 @@
     .wrap {
       max-width: 56rem;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 2.5rem;
+      padding: 1.35rem 1.25rem 1.85rem;
     }
     .page-header {
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.95rem;
     }
     .header-grid {
       display: grid;
@@ -73,36 +73,52 @@
     .subtitle {
       color: var(--muted);
       font-size: 0.9rem;
-      margin: 0.35rem 0 0;
+      margin: 0.25rem 0 0;
       text-align: center;
     }
     .meta-bar {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 0.75rem 1.25rem;
-      padding: 0.9rem 1.15rem;
+      padding: 0.75rem 1rem;
       background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
     .meta-bar[role="region"] {
-      margin-top: 1rem;
+      margin-top: 0.75rem;
     }
     .meta-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.65rem 1.35rem;
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      align-items: center;
+    }
+    @media (max-width: 40rem) {
+      .meta-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 22rem) {
+      .meta-chips {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .meta-item {
       font-size: 0.88rem;
       color: var(--meta-on-blue);
+      text-align: center;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0 0.35rem;
     }
     .meta-item .meta-label {
       color: var(--meta-label-blue);
       font-weight: 600;
-      margin-right: 0.35rem;
     }
     .meta-item .meta-value {
       font-weight: 500;
@@ -121,27 +137,27 @@
     .repos {
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
-      margin-top: 1.35rem;
+      gap: 1rem;
+      margin-top: 1rem;
     }
     .repo-panel {
       background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
       border-radius: 14px;
-      padding: 1.1rem 1.15rem 1.2rem;
+      padding: 0.85rem 0.95rem 0.95rem;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
     .repo-title {
       font-size: 1.05rem;
       font-weight: 650;
-      margin: 0 0 1rem;
+      margin: 0 0 0.55rem;
       color: #fff;
       letter-spacing: -0.01em;
     }
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
-      margin-bottom: 1rem;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
     }
     @media (max-width: 40rem) {
       .kpi-row {
@@ -156,12 +172,12 @@
     .kpi-card {
       background: var(--card-white);
       border-radius: 10px;
-      padding: 0.75rem 0.85rem;
-      min-height: 4.25rem;
+      padding: 0.55rem 0.7rem;
+      min-height: 3.25rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.2rem;
+      gap: 0.15rem;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .kpi-card .label {
@@ -173,23 +189,121 @@
       line-height: 1.25;
     }
     .kpi-card .value {
-      font-size: 1.35rem;
+      font-size: 1.22rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
       color: var(--text);
     }
+    .repo-body {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 0.7rem;
+      align-items: stretch;
+    }
+    @media (max-width: 40rem) {
+      .repo-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     .other-metrics {
       background: var(--card-white);
       border-radius: 12px;
-      padding: 1rem 1.1rem 1.15rem;
+      padding: 0.75rem 0.85rem 0.8rem;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem 0.75rem;
+    }
+    @media (min-width: 40.0625rem) {
+      .other-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .pr-list-panel {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 8rem;
+    }
+    .pr-list-panel h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+    .pr-list-scroll {
+      flex: 1;
+      min-height: 0;
+      max-height: min(50vh, 22rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      background: #fafbfc;
+    }
+    .pr-list-empty {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+      padding: 0.35rem 0;
+      text-align: center;
+    }
+    .pr-list-item {
+      font-size: 0.84rem;
+      line-height: 1.4;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pr-list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pr-list-item:first-child {
+      padding-top: 0;
+    }
+    .pr-list-item .pr-id-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.65rem;
+      margin-bottom: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .pr-list-item .pr-id {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .pr-list-item .pr-status {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pr-list-item .pr-title {
+      color: var(--text);
+      word-break: break-word;
+    }
+    .pr-list-item a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pr-list-item a:hover {
+      text-decoration: underline;
     }
     .metric-block {
-      margin-top: 0.85rem;
-    }
-    .other-metrics > .metric-block:first-of-type {
       margin-top: 0;
+      min-width: 0;
     }
     .metric-block h3 {
       font-size: 0.82rem;
@@ -197,17 +311,18 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin: 0 0 0.4rem;
+      margin: 0 0 0.28rem;
+      line-height: 1.25;
     }
     .metric-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 0.35rem 0.75rem;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.22rem;
     }
     .pct {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
@@ -217,26 +332,55 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .bar {
-      height: 6px;
-      border-radius: 4px;
-      background: var(--bar-track);
-      overflow: hidden;
-      margin-top: 0.35rem;
+    .metric-donut-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 0.85rem;
+      margin-top: 0.2rem;
     }
-    .bar > span {
-      display: block;
+    .metric-donut-ring {
+      position: relative;
+      width: 4.25rem;
+      height: 4.25rem;
+      flex-shrink: 0;
+    }
+    .metric-donut-ring svg {
+      width: 100%;
       height: 100%;
-      border-radius: 4px;
-      background: var(--bar-fill);
-      min-width: 0;
+      display: block;
     }
-    .bar.na {
-      opacity: 0.35;
+    .metric-donut-track {
+      stroke: var(--bar-track);
+    }
+    .metric-donut-fill {
+      stroke: var(--bar-fill);
+      stroke-linecap: round;
+    }
+    .metric-donut-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      line-height: 1.1;
+      text-align: center;
+      padding: 0.2rem;
+      pointer-events: none;
+    }
+    .metric-donut-ring.na .metric-donut-value {
+      color: var(--muted);
+    }
+    .metric-donut-ring.na {
+      opacity: 0.45;
     }
     footer {
-      margin-top: 1.75rem;
-      padding-top: 0.85rem;
+      margin-top: 1.35rem;
+      padding-top: 0.65rem;
       border-top: 1px solid var(--border-soft);
       font-size: 0.82rem;
       color: var(--muted);
@@ -244,6 +388,20 @@
     }
   </style>
 </head>
+{% macro pct_donut(bar_pct, pct_display, detail, label_for_a11y) %}
+<div class="metric-donut-block">
+  <div class="metric-donut-ring{% if bar_pct is none %} na{% endif %}" role="img" aria-label="{{ label_for_a11y }}: {{ pct_display }}. {{ detail }}">
+    <svg viewBox="0 0 40 40" class="metric-donut-svg" aria-hidden="true" focusable="false">
+      <circle class="metric-donut-track" cx="20" cy="20" r="15.5" fill="none" stroke-width="4" />
+      {% if bar_pct is not none %}
+      <circle class="metric-donut-fill" cx="20" cy="20" r="15.5" fill="none" stroke-width="4" pathLength="100" stroke-dasharray="{{ bar_pct }} 100" transform="rotate(-90 20 20)" />
+      {% endif %}
+    </svg>
+    <span class="metric-donut-value">{{ pct_display }}</span>
+  </div>
+  <span class="detail">({{ detail }})</span>
+</div>
+{% endmacro %}
 <body>
   <div class="wrap">
     <header class="page-header">
@@ -293,44 +451,21 @@
           </div>
         </div>
 
+        <div class="repo-body">
         <div class="other-metrics">
           <div class="metric-block">
             <h3>Initial review within 20 minutes</h3>
-            <div class="metric-row">
-              <span class="pct">{{ repo.initial_review_pct_display }}</span>
-              <span class="detail">({{ repo.initial_review_detail }})</span>
-            </div>
-            <div class="bar{% if repo.initial_review_bar_pct is none %} na{% endif %}" role="presentation">
-              {% if repo.initial_review_bar_pct is not none %}
-              <span style="width: {{ repo.initial_review_bar_pct }}%;"></span>
-              {% endif %}
-            </div>
+            {{ pct_donut(repo.initial_review_bar_pct, repo.initial_review_pct_display, repo.initial_review_detail, "Initial review within 20 minutes") }}
           </div>
 
           <div class="metric-block">
             <h3>Initial review within 20 minutes (incl. abandoned)</h3>
-            <div class="metric-row">
-              <span class="pct">{{ repo.initial_review_incl_abandoned_pct_display }}</span>
-              <span class="detail">({{ repo.initial_review_incl_abandoned_detail }})</span>
-            </div>
-            <div class="bar{% if repo.initial_review_incl_abandoned_bar_pct is none %} na{% endif %}" role="presentation">
-              {% if repo.initial_review_incl_abandoned_bar_pct is not none %}
-              <span style="width: {{ repo.initial_review_incl_abandoned_bar_pct }}%;"></span>
-              {% endif %}
-            </div>
+            {{ pct_donut(repo.initial_review_incl_abandoned_bar_pct, repo.initial_review_incl_abandoned_pct_display, repo.initial_review_incl_abandoned_detail, "Initial review within 20 minutes including abandoned") }}
           </div>
 
           <div class="metric-block">
             <h3>Completed within 2 hours</h3>
-            <div class="metric-row">
-              <span class="pct">{{ repo.completed_2h_pct_display }}</span>
-              <span class="detail">({{ repo.completed_2h_detail }})</span>
-            </div>
-            <div class="bar{% if repo.completed_2h_bar_pct is none %} na{% endif %}" role="presentation">
-              {% if repo.completed_2h_bar_pct is not none %}
-              <span style="width: {{ repo.completed_2h_bar_pct }}%;"></span>
-              {% endif %}
-            </div>
+            {{ pct_donut(repo.completed_2h_bar_pct, repo.completed_2h_pct_display, repo.completed_2h_detail, "Completed within 2 hours") }}
           </div>
 
           <div class="metric-block">
@@ -340,6 +475,34 @@
               <span class="detail">({{ repo.avg_initial_review_detail }})</span>
             </div>
           </div>
+        </div>
+
+        <aside class="pr-list-panel" aria-label="Pull requests in this report">
+          <h3>PRs in this report</h3>
+          <div class="pr-list-scroll">
+            {% if repo.pull_requests %}
+            {% for pr in repo.pull_requests %}
+            <div class="pr-list-item">
+              <div class="pr-id-status">
+                {% if pr.id is not none %}
+                <span class="pr-id">#{{ pr.id }}</span>
+                {% endif %}
+                <span class="pr-status">{{ pr.status }}</span>
+              </div>
+              <div class="pr-title">
+                {% if pr.href %}
+                <a href="{{ pr.href }}" target="_blank" rel="noopener noreferrer">{{ pr.title }}</a>
+                {% else %}
+                {{ pr.title }}
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="pr-list-empty">No pull requests in this report.</p>
+            {% endif %}
+          </div>
+        </aside>
         </div>
       </article>
       {% endfor %}

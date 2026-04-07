@@ -4,8 +4,47 @@ import base64
 from datetime import UTC, datetime
 from importlib.resources import files
 from typing import Any
+from urllib.parse import quote
 
 from metrics import MetricsResult
+
+
+def _ado_pr_web_href(
+    organization: str,
+    project: str,
+    repository_name: str,
+    pull_request_id: int,
+) -> str:
+    o = quote(organization, safe="")
+    p = quote(project, safe="")
+    r = quote(repository_name, safe="")
+    return f"https://dev.azure.com/{o}/{p}/_git/{r}/pullrequest/{pull_request_id}"
+
+
+def pull_request_row_for_report(
+    pr: dict[str, Any],
+    *,
+    organization: str,
+    project: str,
+    repository_name: str,
+) -> dict[str, Any]:
+    raw_id = pr.get("pullRequestId")
+    title = (pr.get("title") or "").strip() or "(no title)"
+    status = (pr.get("status") or "").strip() or "unknown"
+    if raw_id is None:
+        return {
+            "id": None,
+            "title": title,
+            "status": status,
+            "href": None,
+        }
+    pid = int(raw_id)
+    return {
+        "id": pid,
+        "title": title,
+        "status": status,
+        "href": _ado_pr_web_href(organization, project, repository_name, pid),
+    }
 
 
 def _fmt_pct(value: float | None) -> str:
@@ -30,6 +69,8 @@ def metrics_result_to_report_repo(
     repo_name: str,
     m: MetricsResult,
     abandoned_count: int,
+    *,
+    pull_requests: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     return {
         "name": repo_name,
@@ -60,6 +101,7 @@ def metrics_result_to_report_repo(
             f"{m.avg_initial_review_sample_count} PRs with ≥1 reviewer comment "
             f"(active, completed, abandoned)"
         ),
+        "pull_requests": list(pull_requests) if pull_requests is not None else [],
     }
 
 
