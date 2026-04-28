@@ -29,9 +29,9 @@
       background: var(--page-bg);
     }
     .wrap {
-      max-width: 56rem;
+      width: 100%;
       margin: 0 auto;
-      padding: 1.35rem 1.25rem 1.85rem;
+      padding: 1.35rem 2.5rem 1.85rem;
     }
     .page-header {
       margin-bottom: 0.95rem;
@@ -157,7 +157,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.5rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0;
     }
     @media (max-width: 40rem) {
       .kpi-row {
@@ -199,7 +199,16 @@
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: 0.7rem;
-      align-items: stretch;
+      align-items: start;
+    }
+    .repo-body.repo-body-overall {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+    .repo-metrics-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
     @media (max-width: 40rem) {
       .repo-body {
@@ -221,6 +230,28 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+    @media (min-width: 72rem) {
+      .other-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .metric-block {
+        display: grid;
+        grid-template-rows: minmax(2.2rem, auto) auto;
+        align-content: start;
+        justify-items: center;
+        row-gap: 0.25rem;
+      }
+      .metric-block h3 {
+        margin: 0;
+      }
+      .metric-donut-block {
+        margin-top: 0;
+        align-items: center;
+      }
+      .metric-row {
+        margin-bottom: 0;
+      }
+    }
     .pr-list-panel {
       background: var(--card-white);
       border-radius: 12px;
@@ -230,6 +261,7 @@
       flex-direction: column;
       min-width: 0;
       min-height: 8rem;
+      align-self: start;
     }
     .pr-list-panel h3 {
       font-size: 0.82rem;
@@ -249,6 +281,11 @@
       border-radius: 8px;
       padding: 0.5rem 0.65rem;
       background: #fafbfc;
+    }
+    @media (min-width: 72rem) {
+      .pr-list-scroll {
+        max-height: 8.5rem;
+      }
     }
     .pr-list-empty {
       font-size: 0.88rem;
@@ -304,6 +341,7 @@
     .metric-block {
       margin-top: 0;
       min-width: 0;
+      text-align: center;
     }
     .metric-block h3 {
       font-size: 0.82rem;
@@ -313,12 +351,13 @@
       color: var(--muted);
       margin: 0 0 0.28rem;
       line-height: 1.25;
+      text-align: center;
     }
     .metric-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 0.75rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
       margin-bottom: 0.22rem;
     }
     .pct {
@@ -331,13 +370,22 @@
       font-size: 0.88rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      display: block;
+      text-align: center;
     }
     .metric-donut-block {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      gap: 0.65rem 0.85rem;
+      gap: 0.3rem;
       margin-top: 0.2rem;
+    }
+    .metric-donut-text-only .pct {
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
     .metric-donut-ring {
       position: relative;
@@ -378,6 +426,89 @@
     .metric-donut-ring.na {
       opacity: 0.45;
     }
+    .approver-chart-block {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      min-width: 0;
+    }
+    .approver-chart-block h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.55rem;
+      text-align: center;
+    }
+    .approver-chart-empty {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+      text-align: center;
+    }
+    .approver-chart-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+    .approver-row {
+      display: grid;
+      grid-template-columns: minmax(6rem, 9.25rem) minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .approver-row-name {
+      font-size: 0.74rem;
+      color: var(--text);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .approver-row-bar-wrap {
+      width: 100%;
+      height: 1.35rem;
+      border-radius: 6px;
+      background: var(--bar-track);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .approver-row-bar {
+      height: 100%;
+      background: var(--bar-fill);
+      min-width: 0.25rem;
+      border-radius: 6px;
+    }
+    .approver-row-value {
+      position: absolute;
+      right: 0.35rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      line-height: 1.15;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+    @media (max-width: 40rem) {
+      .repo-body.repo-body-overall {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .approver-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+      }
+      .approver-row-name {
+        text-align: left;
+      }
+    }
     footer {
       margin-top: 1.35rem;
       padding-top: 0.65rem;
@@ -385,6 +516,174 @@
       font-size: 0.82rem;
       color: var(--muted);
       text-align: center;
+    }
+
+    .comment-analysis-section {
+      margin-top: 1.25rem;
+    }
+    .ca-panel {
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem 0.95rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+    .ca-title {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 0 0 0.65rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .ca-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.7rem;
+      align-items: start;
+    }
+    @media (max-width: 48rem) {
+      .ca-body { grid-template-columns: minmax(0, 1fr); }
+    }
+    .ca-card {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .ca-card h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+      text-align: center;
+    }
+    .ca-bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .ca-bar-row {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .ca-bar-label {
+      font-size: 0.8rem;
+      color: var(--text);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ca-bar-track {
+      height: 1.25rem;
+      border-radius: 6px;
+      background: var(--bar-track);
+      overflow: hidden;
+    }
+    .ca-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      min-width: 2px;
+    }
+    .ca-bar-value {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ca-reviewer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .ca-reviewer-table th {
+      text-align: center;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.3rem 0.4rem;
+      border-bottom: 2px solid var(--border-soft);
+    }
+    .ca-reviewer-table th:first-child {
+      text-align: left;
+    }
+    .ca-reviewer-table td {
+      padding: 0.35rem 0.4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .ca-reviewer-table td:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+    .ca-comment-list-section {
+      margin-top: 0.7rem;
+    }
+    .ca-comment-list-card {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .ca-comment-list-card h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+    .ca-cat-group {
+      margin-bottom: 0.65rem;
+    }
+    .ca-cat-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0 0 0.3rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .ca-comment-scroll {
+      max-height: 18rem;
+      overflow-y: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      background: #fafbfc;
+    }
+    .ca-comment-item {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .ca-comment-item:last-child { border-bottom: none; }
+    .ca-comment-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+    .ca-comment-meta .reviewer-name { font-weight: 600; color: var(--text); }
+    .ca-comment-meta .pr-ref { color: var(--accent); font-weight: 600; }
+    .ca-comment-content {
+      color: var(--text);
+      word-break: break-word;
+    }
+    .ca-no-data {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem 0;
     }
   </style>
 </head>
@@ -413,71 +712,98 @@
           <span class="brand-fallback">Midmark</span>
           {% endif %}
         </div>
-        <h1 class="header-title">AI Challenge PR Metrics</h1>
+        <h1 class="header-title">March AI Challenge PR Metrics</h1>
         <time class="header-report-date" datetime="{{ report_date }}">{{ report_date }}</time>
       </div>
-      <p class="subtitle">Active and completed pull requests (author filter applied)</p>
     </header>
 
     <div class="meta-bar" role="region" aria-label="Report context">
       <div class="meta-chips">
-        <span class="meta-item"><span class="meta-label">Organization</span><span class="meta-value">{{ organization }}</span></span>
         <span class="meta-item"><span class="meta-label">Project</span><span class="meta-value">{{ project }}</span></span>
         <span class="meta-item"><span class="meta-label">Since (UTC)</span><span class="meta-value">{{ since_utc }}</span></span>
+        <span class="meta-item"><span class="meta-label">Until (UTC)</span><span class="meta-value">{{ until_utc | default("present", true) }}</span></span>
         <span class="meta-item"><span class="meta-label">Authors</span><span class="meta-value">{{ author_substrings | join(", ") }}</span></span>
       </div>
     </div>
 
+    {% set show_overall_approver_assignment_review_chart = false %}
     <section class="repos" aria-label="Metrics by repository">
       {% for repo in repos %}
       <article class="repo-panel">
         <h2 class="repo-title">{{ repo.name }}</h2>
-        <div class="kpi-row">
-          <div class="kpi-card">
-            <span class="label">Total PRs</span>
-            <span class="value">{{ repo.total_prs }}</span>
-          </div>
-          <div class="kpi-card">
-            <span class="label">Completed</span>
-            <span class="value">{{ repo.completed_prs }}</span>
-          </div>
-          <div class="kpi-card">
-            <span class="label">Abandoned</span>
-            <span class="value">{{ repo.abandoned_count }}</span>
-          </div>
-          <div class="kpi-card">
-            <span class="label">Active &lt; 20 min window</span>
-            <span class="value">{{ repo.active_still_inside_20m_window }}</span>
-          </div>
-        </div>
-
-        <div class="repo-body">
-        <div class="other-metrics">
-          <div class="metric-block">
-            <h3>Initial review within 20 minutes</h3>
-            {{ pct_donut(repo.initial_review_bar_pct, repo.initial_review_pct_display, repo.initial_review_detail, "Initial review within 20 minutes") }}
-          </div>
-
-          <div class="metric-block">
-            <h3>Initial review within 20 minutes (incl. abandoned)</h3>
-            {{ pct_donut(repo.initial_review_incl_abandoned_bar_pct, repo.initial_review_incl_abandoned_pct_display, repo.initial_review_incl_abandoned_detail, "Initial review within 20 minutes including abandoned") }}
-          </div>
-
-          <div class="metric-block">
-            <h3>Completed within 2 hours</h3>
-            {{ pct_donut(repo.completed_2h_bar_pct, repo.completed_2h_pct_display, repo.completed_2h_detail, "Completed within 2 hours") }}
-          </div>
-
-          <div class="metric-block">
-            <h3>Avg time to first reviewer comment</h3>
-            <div class="metric-row">
-              <span class="pct">{{ repo.avg_initial_review_display }}</span>
-              <span class="detail">({{ repo.avg_initial_review_detail }})</span>
+        <div class="repo-body{% if repo.is_overall %} repo-body-overall{% endif %}">
+          <div class="repo-metrics-column">
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <span class="label">Total PRs</span>
+                <span class="value">{{ repo.total_prs }}</span>
+              </div>
+              <div class="kpi-card">
+                <span class="label">Completed</span>
+                <span class="value">{{ repo.completed_prs }}</span>
+              </div>
+              <div class="kpi-card">
+                <span class="label">Abandoned</span>
+                <span class="value">{{ repo.abandoned_count }}</span>
+              </div>
+              <div class="kpi-card">
+                <span class="label">Active &lt; 20 min window</span>
+                <span class="value">{{ repo.active_still_inside_20m_window }}</span>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <aside class="pr-list-panel" aria-label="Pull requests in this report">
+            <div class="other-metrics">
+              <div class="metric-block">
+                <h3>Initial review within 20 minutes</h3>
+                {{ pct_donut(repo.initial_review_bar_pct, repo.initial_review_pct_display, repo.initial_review_detail, "Initial review within 20 minutes") }}
+              </div>
+
+              <div class="metric-block">
+                <h3>Initial review within 20 minutes (incl. abandoned)</h3>
+                {{ pct_donut(repo.initial_review_incl_abandoned_bar_pct, repo.initial_review_incl_abandoned_pct_display, repo.initial_review_incl_abandoned_detail, "Initial review within 20 minutes including abandoned") }}
+              </div>
+
+              <div class="metric-block">
+                <h3>Completed within 2 hours</h3>
+                {{ pct_donut(repo.completed_2h_bar_pct, repo.completed_2h_pct_display, repo.completed_2h_detail, "Completed within 2 hours") }}
+              </div>
+
+              <div class="metric-block">
+                <h3>Avg time to first reviewer comment</h3>
+                <div class="metric-donut-block metric-donut-text-only">
+                  <span class="pct">{{ repo.avg_initial_review_display }}</span>
+                  <span class="detail">(active, complted, abandoned)</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          {% if repo.is_overall and show_overall_approver_assignment_review_chart %}
+          <aside class="approver-chart-block" aria-label="Average initial review time by approver">
+            <h3>Average initial review time by approver (from assignment)</h3>
+            {% if repo.approver_initial_review_chart_rows %}
+            <div class="approver-chart-rows" role="img" aria-label="Average initial review minutes by approver">
+              {% for row in repo.approver_initial_review_chart_rows %}
+              {% if "microsoft.visualstudio" not in ((row.approver_label ~ " " ~ row.approver_id) | lower) %}
+              <div class="approver-row">
+                <span class="approver-row-name" title="{{ row.approver_label }}">{{ row.approver_label }}</span>
+                <div class="approver-row-bar-wrap" aria-hidden="true">
+                  <div class="approver-row-bar" style="width: {{ row.height_pct }}%;"></div>
+                  <span class="approver-row-value">{{ row.avg_minutes_display }} (n={{ row.sample_count }})</span>
+                </div>
+              </div>
+              {% endif %}
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="approver-chart-empty">No approver assignment-to-first-review samples available.</p>
+            {% endif %}
+          </aside>
+          {% endif %}
+
+          {% if not repo.is_overall %}
+          <aside class="pr-list-panel" aria-label="Pull requests in this report">
           <h3>PRs in this report</h3>
           <div class="pr-list-scroll">
             {% if repo.pull_requests %}
@@ -502,11 +828,105 @@
             <p class="pr-list-empty">No pull requests in this report.</p>
             {% endif %}
           </div>
-        </aside>
+          </aside>
+          {% endif %}
         </div>
       </article>
       {% endfor %}
     </section>
+
+    {% if comment_analysis is defined and comment_analysis %}
+    <section class="comment-analysis-section" aria-label="Reviewer comment analysis">
+      <div class="ca-panel">
+        <h2 class="ca-title">Reviewer Comment Analysis</h2>
+
+        {% if comment_analysis.has_analysis %}
+        <div class="ca-body">
+          <div class="ca-card">
+            <h3>Comment Breakdown ({{ comment_analysis.classified_total }} classified)</h3>
+            <div class="ca-bar-chart">
+              {% for cat in comment_analysis.categories %}
+              <div class="ca-bar-row">
+                <span class="ca-bar-label">{{ cat.label }}</span>
+                <div class="ca-bar-track">
+                  <div class="ca-bar-fill" style="width: {{ cat.pct }}%; background: {{ cat.color }};"></div>
+                </div>
+                <span class="ca-bar-value">{{ cat.count }} ({{ cat.pct }}%)</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="ca-card">
+            <h3>Breakdown by Reviewer</h3>
+            {% if comment_analysis.by_reviewer %}
+            <table class="ca-reviewer-table">
+              <thead>
+                <tr>
+                  <th>Reviewer</th>
+                  <th>Total</th>
+                  {% for cat in comment_analysis.categories %}
+                  <th title="{{ cat.label }}">{{ cat.label }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in comment_analysis.by_reviewer %}
+                <tr>
+                  <td>{{ row.name }}</td>
+                  <td>{{ row.total }}</td>
+                  {% for cat in row.categories %}
+                  <td>{{ cat.count }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <p class="ca-no-data">No reviewer breakdown available.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="ca-comment-list-section">
+          <div class="ca-comment-list-card">
+            <h3>Classified Comments</h3>
+            {% set ns = namespace(cats_seen=[]) %}
+            {% for cat in comment_analysis.categories %}
+            {% set cat_comments = comment_analysis.classified_comments | selectattr("category", "equalto", cat.key) | list %}
+            {% if cat_comments %}
+            <div class="ca-cat-group">
+              <span class="ca-cat-group-title" style="background: {{ cat.color }}22; color: {{ cat.color }};">{{ cat.label }} ({{ cat_comments | length }})</span>
+              <div class="ca-comment-scroll">
+                {% for c in cat_comments %}
+                <div class="ca-comment-item">
+                  <div class="ca-comment-meta">
+                    <span class="reviewer-name">{{ c.reviewer_name }}</span>
+                    <span class="pr-ref">PR #{{ c.pr_id }}</span>
+                    {% if c.file_path %}<span>{{ c.file_path }}</span>{% endif %}
+                  </div>
+                  <div class="ca-comment-content">{{ c.content }}</div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% else %}
+        <div class="ca-card" style="margin: 0;">
+          <p class="ca-no-data">
+            {{ comment_analysis.total_comments }} reviewer comment{{ "s" if comment_analysis.total_comments != 1 else "" }} extracted.
+            Run the Cursor agent on the <code>--dump-comments</code> JSON to classify them,
+            then pass the result via <code>--comment-analysis</code>.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
 
     <footer>
       ado-pr-metrics

@@ -1,0 +1,2854 @@
+{
+  "comments": [
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Handpiece Handler will not handle any of this diagram. The Configuration Container handles this functionality.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The illuminated air turbine configuration was already stored with the unit dock configuration as they are all in the same memory \"block\", there will not be a secondary save due to the design for the memory layout.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This will happen when any unit dock configuration is changed as currently there are not conditionals in the code to address this. If this needs to operate this way, then the code needs to be changed; otherwise, the diagram needs changed.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I tried adding this to the PBI that had Set Unit Dock Configuration, but it said I don't have rights to change it, so adding here:\n\nNeeds to change within NV24C64LV:\n- [ ] Send Bien Air configuration in WriteDeviceSettingsDataCallback",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This will happen when any unit dock configuration is changed as currently there are not conditionals in the code to address this. If this needs to operate this way, then the code needs to be changed; otherwise, the diagram needs changed.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The Bien Air configuration was already stored with the unit dock configuration as they are all in the same memory \"block\", there will not be a secondary save due to the design for the memory layout.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3756,
+      "pr_title": "Update blank-dock SDS diagram source and CI bootstrap",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "Could we use the same verbiage for \"Process serial diagnostic configuration change\" (Line 45) and \"Accept CAN configuration change\" (Line 56)? \"Processing\" something sounds different than \"Accepting.\"",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Test steps for this requirement should verify the following while the Master Air Switch is set to Standby:\n- When a handpiece is pulled, no handpiece related CAN errors occur\n- When a handpiece is pulled, operation of that handpiece is disabled",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "While the Master Air Switch is ON, handpieces should operate as normal.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Test steps for this requirement should verify the following while the Master Air Switch is set to Standby:\n- When a handpiece is pulled, no handpiece related CAN errors occur",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "While the Master Air Switch is ON, handpieces should operate as normal.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "I would like to see each handpiece type tested individually.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Each dock position should be tested as well. And verify the switch status messages are sent. Note: While the Master Air Switch is off all handpieces will appear to be undocked since the switches are pressure controlled and the Master Air Switch releases all air when turned off.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Remove test steps 5 and 6. SP Newtron is not configured through the Display for Release 0.0",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Update the Note. \"Note: while the Master Air Switch is turning off, multiple switch status messages may be sent as air in the system is released. Some handpieces may remain docked if residual air remains in the system due to mechanical functionality.\"",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Remove syringe since it is not controlled by the Value+ Control Board. It is not necessary to test in this situation and under this requirement.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Add test steps for each handpiece to verify the handpiece is still operational while the Master Air Switch is on. Ex: Undock handpiece, verify switch status message, press rheostat, verify handpiece operates normally, release rheostat, dock handpiece. \n\nSeparate user actions from functional tests for readability.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Each handpiece should be tested similarly to the above test steps with the exception that the handpiece is not operable. There will also not be CAN errors for scalers, so only a check that the handpiece is not operable is required for scalers.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Remove test step.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3775,
+      "pr_title": "Add SSYS subsystem STS for 11 Master Air Switch requirements (AB#14448)",
+      "comment_id": 2,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Test step number did not update with step 30 removal.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "I have a couple of concerns with using AI to generate the STS for the Display:\n\n1. The skill used to generate the STS is based on a version of the STS that was created by a contractor, and its format is not completely consistent with our other STSs.\n2. I am currently in the process of developing improvements to the STS format that will make it better suited for automated testing.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "SRS and SAS look good to me. Per @<516C0F89-69F7-641A-8C83-D69452D7959E>s comments there may be more discussion required around how to handle STS in this case",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "I would like to see this tested for each handpiece type that will have drawer information displayed on the Display.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "NOTE: for 0.0 release the only handpiece with drawer info is Bien Air",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "1. Don't use MAS, please use Master Air Switch.  \n2. One of the issues I have with the current STS is having instructions and verifications on the same line.  Break this into two lines.  Send Switch Status **CAN** Message ... to Standby State.  Then on the next step, have the verification.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "Don't use MAS, please use Master Air Switch.\nOne of the issues I have with the current STS is having instructions and verifications on the same line. Break this into two lines. Send Switch Status CAN Message ... to Standby State. Then on the next step, have the verification.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "Don't use MAS, please use Master Air Switch.\nOne of the issues I have with the current STS is having instructions and verifications on the same line. Break this into two lines. Send Switch Status CAN Message ... to Standby State. Then on the next step, have the verification.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3774,
+      "pr_title": "Add COMP-2623 doc coverage for 081-10036 SRS/SAS/STS (AB#14477)",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "Don't use MAS, please use Master Air Switch.\nOne of the issues I have with the current STS is having instructions and verifications on the same line. Break this into two lines. Send Switch Status CAN Message ... to Standby State. Then on the next step, have the verification.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/screen-saver.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3779,
+      "pr_title": "Add STS ordering and traceability lint rules (STS-008, STS-009, STS-010)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "In the case of multiple requirements being verified through the same \"anchor\", the row predecessor should be the last row of the last appended requirement to the execution order. There should be no duplicate values in the Row Predecessor column.\n\nFor example, since both COMP-1767 and COMP-1768 are both verified through COMP-1769, both should come after COMP-1769. COMP-1767 appears first in the list, so it should come immediately after having a row predecessor = 48, followed by COMP-1768 with a row predecessor = 50.",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3779,
+      "pr_title": "Add STS ordering and traceability lint rules (STS-008, STS-009, STS-010)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Since SSYS-247 is the first test anchor to be executed, the row predecessor should point to row 10 (the end of Test Prep).",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "From a high level this is adding too many lines just for a single feature (Master Air Switch) at most all that should be referenced is that the Value+ Doctors Unit (since it is a whole subsystem they only need to be referenced as this together in this document) shall turn on or turn off the display, allow/deny user input, and enable/disable handpiece usage respective to the state of the Master Air Switch (ON/OFF). I believe that for the entire slice of Master air switch there should just be one line at the subsystem level describing what it does for the doctors unit as a whole for the display and control board. Remove multiple references in different lines and get it explained in one go.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "The control/interface board is not a subsystem, it is a component. The control board (081-10035-00) WITH the Display (081-10036-00) together is the subsystem (081-10018-00)",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Same as above",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "same as above",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "The Display is not a subsystem, it is a component. The control board (081-10035-00) WITH the Display (081-10036-00) together is the subsystem (081-10018-00)",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Same as above",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Not a bad note to add, typically we don't reference SRS requirements but this may be a nice addition to keep in the future",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "This change is satisfactory with me. Please wait to complete until another developer has a chance to review.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Viewed within a plantuml visualizer. This diagram is much more detailed than the original located in Agile/working version in DevOps, check with a Display developer on its accuracy and if this should replace the original diagram. ![image.png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/1e968887-ee3c-4394-a7bc-754c809ceb0d/pullRequests/3776/attachments/image.png)",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3776,
+      "pr_title": "Update SDS for Master Air Switch design descriptions (AB#14446)",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "I think it looks okay, only thing I am unsure about is the toasts. @<7FB423FD-710B-6AF0-A40D-83362B5DC247> or @<819F9369-DAC5-6319-819A-63DB26269133>, is displaying toasts still in scope for 0.0?",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/master-air-switch.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3777,
+      "pr_title": "Update SDS markdown for invalid handpiece position value",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "I would try to be less specific and just say \"the Value+ Doctors unit shall indicate there is an invalid handpiece if bien air or illuminated air turbine is not assigned to a dock position\" Note that since this is a subsystem level document we should not reference the control/interface unless we are describing its relationship to the display directly.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3777,
+      "pr_title": "Update SDS markdown for invalid handpiece position value",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "This is satisfactory for me, wait for other reviewers approval",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "For consistency, other test steps show which requirements were verified in a specific functional test. For example, there would be a \"[RequirementID#]\" added in the test description of the functional test. Apply this across all added requirements to indicate which test steps they are verified through. This applies to all STS doc updates.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 3,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Continue with changes for SSYS-1508.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 4,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "I'm not sure the order the requirements were put in is desired. Requirements should be listed in the same order as they are found in the SRS. Test execution order should be tracked through the Row Predecessor column. The Row Predecessor should contain the row number of the test steps to be performed immediately before the current test step. It should be left empty in the case of the very first test step as it already is. Test steps will then be ordered on the Test Steps Ordered worksheet using a macro in excel after all changes to Test Steps have been made.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Split up each setting of a Unit Dock Configuration into its own test step. Add test steps for each of the valid configurations for Dock Position S (Syringe Air Only, Syringe Air/Water, None). Keep the check for the invalid handpiece assignment.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Where in SSYS-247 is this verified? See requirement 10525-SSYS-590 and test step 7, 18, 22, etc. of 10525-SSYS-247 for how this should be shown.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Where / how is this requirement verified in 10525-COMP-960 and 10525-COMP-961? Which test steps verify this requirement? See comments on 081-10018-04 for an example of how to fix this.",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "10525-SSYS-1495 is not in scope for Release 0.0",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "10525-SSYS-1497 is not in scope for Release 0.0",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3768,
+      "pr_title": "VS20 Setting Dock Position: Add subsystem and component STS coverage with bracket annotations",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Approving knowing that PRRs will be removed/cleaned up in another PR and test step ordering will be fixed in another PR.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "This appears to be correct to me! If this is labeled correctly, the Value+ Control interface is which should be requested on this sheet, since the other was for regular Value.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-can-msgs.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-can-msgs.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "This is correct. The formatting is a bit hard to see here, but this shows which test sequences call the CAN message in the test steps.",
+      "file_path": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-can-msgs.md",
+      "thread_context": "/document-sets/081-10018/04/constituents/sts_workbook/worksheets/value-plus-system-can-msgs.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "I don't necessarily see why this page would need changed, it is labeled as just CAN messages not a specific component, so I see why the node is changed to FF, however is this the purpose of this page in the STS? @<36DB9E67-AF06-6797-B418-828CEEFC7DE5>",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 2,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "The purpose of this page is to list out all CAN messages that need to be sent during test steps. That way testers have easy access to all messages that they may need to create and send via CAN. This will need updated according to what is sent in the test steps.",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 3,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Thank you for the context, Product In Use Status Request is only requesting from all nodes FF. ![image (2).png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/1e968887-ee3c-4394-a7bc-754c809ceb0d/pullRequests/3751/attachments/image%20%282%29.png)",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Same as comment above. Review the test steps and determine if \"FF\" or \"21\" should be sent.",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3751,
+      "pr_title": "Update STS worksheets for PBI-14448 master air broadcast",
+      "comment_id": 2,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Thank you for the context, the AI is correct based on the test steps for Product in use requests within 081-10035-04. ![image.png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/1e968887-ee3c-4394-a7bc-754c809ceb0d/pullRequests/3751/attachments/image.png)",
+      "file_path": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "thread_context": "/document-sets/081-10035/04/constituents/sts_workbook/worksheets/can-messages.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This is not related to section 3.9, Syringe. It should be removed and added to a new section related to Dock Position.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This is not related to section 3.14, Master Air Switch. It should be removed and added to a new section related to Dock Position.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The changes aren't wrong, but I don't think they were necessary. @<Jared Burton> thoughts?",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "Lol, that's exactly what I was thinking too. I'm good with leaving it so the AI can have a small win :D",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Don't allow it to change the numbering. If a section was indicated as REMOVED it needs to remain that way and not replaced with something different. This is to help with traceability to other documents that may have used that section.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3749,
+      "pr_title": "Document SAS/SDS review learnings and PR comment etiquette",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I don't think any of this (Dock Position) is necessary as these are just reiterations of the requirements, which is not the purpose of this document. This document should be focused on design interactions...\n\nFrom the QMS Documentation Information document I produced I put this as a description/purpose for the document:\ni.\tThe subsystem SDS describes design requirements/details that are required to allow the components to seamlessly work together or produce artifacts that are consistent in manner.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "@<54B82D56-9823-6043-8E01-E2EF94516544> Is there a reason why the processing of Reception Status messages is called out and not any of the other CAN messages? Does this need to be added?",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "@<7742E58A-9A3E-6F41-96A4-709045C71AA7> Since 081-10035-02 was already updated for the Dock Position vertical slice, can we please remove this.",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I agree with the Jareds...this wording needs to be put back to the way it was.",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "@<54B82D56-9823-6043-8E01-E2EF94516544> Same as above. Does this really need to be called out specifically?",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "@<7742E58A-9A3E-6F41-96A4-709045C71AA7> Since 081-10035-02 was already updated for the Dock Position vertical slice, can we please remove this.",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I agree with the Jareds...this wording needs to be put back to the way it was.",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 1,
+      "reviewer_name": "Jared Weisgarber",
+      "content": "Is this not covered under section 3.1.3.7?",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "This guy means 3.1.3.6, not 3.1.3.7. 3.1.3.7 only provides additional context around ACTION_CONFIRMATION_TIME, but that doesn't seem very useful for the subsystem level of this design doc. This line could likely be removed.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I do not think any changes need made to this document for setting of dock configuration.",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "For this document, 081-10018-02, I believe this is too specific. Section 2.2.2.1 covers the dock configuration functionality that I would expect at this level. Since section 2.2.2.1 is there to indicate dock configuration is handled, I do not believe there's any changes that need made to this section for Dock Configuration. @<54B82D56-9823-6043-8E01-E2EF94516544> what are your thoughts?",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "Yeah, I agree with you that section 2.2.2.1 covers what's needed for Dock Configuration. Let's go ahead and remove this line.",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3748,
+      "pr_title": "What I learned from the Maria and Jared wizards about SAS/SDS abstraction",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should this include 081-10036-02 as an example as well so it knows that it's a component-level SAS, or does it have that information somewhere else?",
+      "file_path": "/skills/sas-documentation/SKILL.md",
+      "thread_context": "/skills/sas-documentation/SKILL.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3760,
+      "pr_title": "PBI 14362: update SDS handpiece assignment rules",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "V+ broadcasts reception status if a dock configuration message is received, regardless if the dock config actually changes or not.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3760,
+      "pr_title": "PBI 14362: update SDS handpiece assignment rules",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "There should be a block to evaluate if the dock configuration received over CAN/serial is actually valid. There are blocks lower in the diagram that start with \"Store handpiece configuration following these rules\". These should be yes/no checks placed earlier in the sequence, as the V+ will reject any configurations that do not follow these rules.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3760,
+      "pr_title": "PBI 14362: update SDS handpiece assignment rules",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "These checks apply to serial and CAN, with the exception of handpieces/master air switch checks, which do not apply to serial",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/handpiece-assignment-rules.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3746,
+      "pr_title": "Update SDS for master air broadcast (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "These 3 additions feel like they could be put into one line since they are all the behavior of the SWITCH STATUS depending on different scenarios, could this just say \"The Value/Value+ Doctors Unit shall send the inter-subsystem SWITCH STATUS message with Doctor Interface Master Air Switch 0 set to master air on or master air off depending on sensors indicating if master switch is open or closed.\" @<02820A94-16ED-61FC-B826-707A1732AD66> @<7FB423FD-710B-6AF0-A40D-83362B5DC247> Does my analysis sound right?",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3746,
+      "pr_title": "Update SDS for master air broadcast (AB#14446)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "This document has already been updated and reviewed for the Master Air Switch by the delivery systems team on January 21st for 081-10035-03 and February 27th for 081-10018-03. Changes are welcome but should not be necessary unless desired by other developers.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Should this be more generic to just include populating SWITCH STATUS and not mentioning specifically Master Air Switch 0 status? Might be confusing to have this much detail at this level",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "I agree, this looks like more uneccessary AI embellishment",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Make sure SRS IDs are being associated appropriately only if appropriate. @<7FB423FD-710B-6AF0-A40D-83362B5DC247> @<02820A94-16ED-61FC-B826-707A1732AD66>  Can you verify if these sections that are modified are correct and if they need associated IDs to the SRS relating to Master Air Switch at the 081-10018-00 level?",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "081-10018-00 requirements are not needed within this document. The requirements attached to #14447 are COMP-880 and COMP-881, which are already included in the SRS IDs list.",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Looks like AI embellishment that is not needed",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Too much detail again",
+      "file_path": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10035/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3747,
+      "pr_title": "Update SAS for master air broadcast (AB#14447)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "This document has already been updated and reviewed for the Master Air Switch by the delivery systems/display teams on January 21st for 081-10035-02 and February 27th for 081-10018-02. Changes are welcome but should not be necessary unless desired by other developers.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I don't like having this actual file stubbed as there's nothing in it that should be required to be stubbed. Is this under \"support/stub_include\" because it's coming from a different repository/file location instead of the actual application? I want the unit tests to use the actual files unless there's hardware interactions, which are specified in HW_ files.",
+      "file_path": "/test/support/stub_includes/CANDefinitions.h",
+      "thread_context": "/test/support/stub_includes/CANDefinitions.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I don't like having this actual file stubbed as there's nothing in it that should be required to be stubbed. Is this under \"support/stub_include\" because it's coming from a different repository/file location instead of the actual application? I want the unit tests to use the actual files unless there's hardware interactions, which are specified in HW_ files.",
+      "file_path": "/test/support/stub_includes/MidmarkStatus.h",
+      "thread_context": "/test/support/stub_includes/MidmarkStatus.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I don't like having this actual file stubbed as there's nothing in it that should be required to be stubbed. Is this under \"support/stub_include\" because it's coming from a different repository/file location instead of the actual application? I want the unit tests to use the actual files unless there's hardware interactions, which are specified in HW_ files.",
+      "file_path": "/test/support/stub_includes/PlatformMessagesApi.h",
+      "thread_context": "/test/support/stub_includes/PlatformMessagesApi.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This and many of the items in here do not belong in this file as they normally reside in UnitMessagesApi.h. This is an example of where using the actual file will prevent incorrect stubbing.",
+      "file_path": "/test/support/stub_includes/PlatformMessagesApi.h",
+      "thread_context": "/test/support/stub_includes/PlatformMessagesApi.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This is not how it's defined in the actual file. This is an example of where using the actual file will prevent incorrect stubbing.",
+      "file_path": "/test/support/stub_includes/MidmarkStatus.h",
+      "thread_context": "/test/support/stub_includes/MidmarkStatus.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This is actually defined in PlatformMessagesApi.h. This is an example of where using the actual file will prevent incorrect stubbing.",
+      "file_path": "/test/support/stub_includes/UnitMessagesApi.h",
+      "thread_context": "/test/support/stub_includes/UnitMessagesApi.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I've reached out to the other teammates on my CMM Unit Testing team to review these as well and to ensure we're in alignment on how we want this setup. We are deciding on whether to have an individual repository for unit tests or keep with the application.\n\nFrom a layout perspective to keep all the unit tests clean as we're going forward I would like to at a minimim see the tests in a folder structure like is done in the https://dev.azure.com/MidmarkEngineering/FW%20CMM/_git/UnitTesting?version=GBTools%2FCppUtest  Application/Light_Controller_Unit_Tests_081-10031-00 folder.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We'll want to keep the pipeline files with the pipeline repository. Vance Leeper's team has been handling the pipeline and has a spot in the yaml file to kickoff the unit test tool. We would have to have the tool on the build server to kick off the tool; however, Micah indicated we wouldn't some how based upon this file.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We've decided to put this in a folder called \"Pipelines\" within the project per our meeting last week. Does it need to be called \"azure-pipelines\" or can it just be called \"Pipelines\"? Since this is going to develop, I would like to have the desired folder structure before merging since develop is supposed to be our ready to release branch.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 4,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This commit did not answer this question.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should this be within the pipeline?",
+      "file_path": "/azurepipelines-coverage.yml",
+      "thread_context": "/azurepipelines-coverage.yml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "OK...with this folder structure change and what not we're going to have to update the actual application such that it does not include these extra folders and files in the build. We should do that at the same time as all these files, especially since merging to develop, otherwise we'll end up with application build failures.",
+      "file_path": "/azurepipelines-coverage.yml",
+      "thread_context": "/azurepipelines-coverage.yml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This comment does not align with what is being installed below. I want to proceed with the govr that is being installed below, so please update this comment to reflect the correct tools.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Is there a way to do this for PRs to the feature branch and develop branch? develop is only supposed to be merged to when the feature has been informally verified at the component and subsystem level inclusive of informal unit testing, so it would be better to be on the feature branch.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "So, the header comment was changed, but @<38009A01-10F1-6D54-A1C7-B0784FD54BE7> was the feature/* branch policy changed?",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We're going to need to use a specific tag of the 081-10016-00 as the current API v00.01.07 is not compatible with our application at this point in time. Luke has a PBI to get the API updated and then I'll update the 081-10016-00 repository with a new API; however, until that occurs, the v00.01.06 tag has to be used for this project.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "How will we remember to change this when the API changes?",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Please update the folder structure since this is going into develop which is our \"release\" ready branch. The folder structure should align with the following where under the Test/Unit folder the ApplicationFile123 would be ApplicationFileName_Tests (for example, ConfigurationContainer_Tests). And, for CppUTest, the _New_Environment_Files is not needed at this time. When we switch to target unit testing, which we'll also have to accommodate, this may be needed to configure the target files, but not needed right now.\n\n![image (2).png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/f2f76b5a-a912-470e-be11-eb4d51f00793/pullRequests/3720/attachments/image%20%282%29.png)",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "To maintain easy traversal/finding of files, can this file be named ConfigurationContainer_Test?",
+      "file_path": "/test/Application/ConfigurationContainer/test_ConfigurationContainer.cpp",
+      "thread_context": "/test/Application/ConfigurationContainer/test_ConfigurationContainer.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Entire file will have to be updated with folder structuring/naming conventions.",
+      "file_path": "/test/Makefile",
+      "thread_context": "/test/Makefile",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We don't put the spacing between the '[' and the 'M' or the 'S' and the ']'",
+      "file_path": "/test/Application/ConfigurationContainer/test_ConfigurationContainer.cpp",
+      "thread_context": "/test/Application/ConfigurationContainer/test_ConfigurationContainer.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Not \"or newer\", but be this version due to IEC 62304 regulations of documenting what we're using and to match the SVD. Should not come from a link as it needs to be our archived version from the R:/Eng/SoftwareGroup folder.\n\nActually reading through more of this file, it is specifying a lot of what we put in our SVD, so at some point we're going to have to come back and ensure this file aligns with the SVD if we're going to keep it. The SVD is our source of truth/record for build tools, build instructions, etc.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why are legacy items included now? The SVD is the source of truth so it'll be fine, but I'm curious how this information got pulled in?",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We don't normally use a J-Link or Segger tools as our standard is PEmicro tools. We have a couple Segger tools, but not a lot. Again, the SVD is the source of truth, so not a huge deal as long as its not contradictory.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Local project paths should be \"C:\\DevOps\\NGO\\[repo]\". Please adjust everywhere.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I'm not sure why this comment ended up on this line, but I do not see this comment addressed. The \"C:\\Projects\\Midmark\\NGO\\Code\" needs to be changed to \"C:\\DevOps\\NGO\\\\[repo]\" to align with what was done for other NGO repos.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I asked the question in our Team chat, but will put here as well. If setting this up for host, the versions of this won't matter, but for target these versions will matter and need to be what the MCUXpresso build is using from the MCUXpresso folder.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Legacy information was removed above per the comment, but was missed here and below.",
+      "file_path": "/README.md",
+      "thread_context": "/README.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should follow the coding standard in at least having the file header block correct, function header blocks to describe what is being tested, variable naming, and ideally spacing.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Are we able to change the \"-std=c11\" to \"-std=gnu11\" as that is what the actual application is built with?",
+      "file_path": "/Test/Unit/Makefile",
+      "thread_context": "/Test/Unit/Makefile",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per 20-73-RF-00010 section 2.8. FUNCTION HEADER BLOCKS there should be a Detailed Description of Function. This needs updated in all of the AllTests.cpp and ConfigurationContainer_Tests.cpp files.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Swap the @return and the detailed description such that the return is after the @brief and the detailed description is last in the header block.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3720,
+      "pr_title": "Add CppUTest-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "All versions for the AllTests.cpp and ConfigurationContainer_Tests.cpp should match the application, version 00.02.02",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add author",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "@<8CA4B324-34F3-65D1-8071-F015C486D9C5> @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> Can I get brief explanation of why we want to \"Strip\" the functions using this STATIC scope identifier? Does it get in the way when we want to run our unit tests for some reason?",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 2,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Nevermind, I found comments explaining this. Resolved.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add Author",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add Author",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add Author",
+      "file_path": "/Application/Code_Application/HandpieceHandler.h",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "If following coding standards, should we only have a one line list for author?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "The original logic for this function seems to have been swapped with ResetInputHandlerStubs logic?",
+      "file_path": "/Test/Unit/MMCanMessageHandler_NGO_Tests/MMCanMessageHandler_NGO_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_NGO_Tests/MMCanMessageHandler_NGO_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Antonio Fiori",
+      "content": "@<8CA4B324-34F3-65D1-8071-F015C486D9C5> I don't believe the AI understood my comment, the issue I saw was that ResetMmCanMessageHandlerNgoStubs was renamed to ResetInputHandlerStubs even though it is setting the default values for Dock switch and MAS status not relating to any specific stubs but the data within. This is my understanding please correct if I'm wrong. Don't know why InputHandler is being mentioned within this file for MmCanMessageHandler",
+      "file_path": "/Test/Unit/MMCanMessageHandler_NGO_Tests/MMCanMessageHandler_NGO_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_NGO_Tests/MMCanMessageHandler_NGO_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Wrong destination branch is trying to be merged to as these are Set Dock Config tests (per the PR title) and the branch being merged to is Master Air Switch. Set Dock Config unit tests should be merged in with branch feature/14309-Apply&PersistDockConfig.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "What is this added code for? The only reason I can see this needing to be added is if switching from a 6 to a 4 handpiece dock configuration and needing to clear out the some of the variables (as this is not clearing out everything). If this is needed, add commenting as to why it's here and what it's doing.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3856,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Can we get the indentation to match the rest of the file header block change log? It's not a huge deal if not, but the 20-73-RF-00010 section 2.7 example shows the indentation and it would align better with the rest of the change log. It appears as though it was able to be done for HandpieceHandler.h.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "PR3819 had a change made to the InputHandler.c file to update the InputHndlr_ProcessInputs header block that would be relevant here as well.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Also have to verify the Product In Use Status is sent according to the MAS switch status. This entire file is missing the requirements related to this.",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File is missing the coding standard elements. Refer to InputHandler_Tests/AllTests.cpp for proper file commenting layout, etc. as an example.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Since this file is in the generic skills folder, this will apply to all vertical slices. When new slices are added this file would be updated with the new files, so will this still produce accurate results if a change in a previous slice is made?",
+      "file_path": "/skills/value-plus-unit-tests/SKILL.md",
+      "thread_context": "/skills/value-plus-unit-tests/SKILL.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Is this the section that would be updated to have the test vectors check the function parameter conditions (e.g. null pointers, min/middle/max values, etc.) as I'm still not seeing that covered in the test vectors.",
+      "file_path": "/skills/value-plus-unit-tests/SKILL.md",
+      "thread_context": "/skills/value-plus-unit-tests/SKILL.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to include Function Code 99 as well",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Does the LoadFuncCode0099Data function need called out here?",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to include Function Code 99 as well",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Does the LoadFuncCode0099Data function need called out here?",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 5,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The comment in relation to this is for MMCanMsgHndlrNgo, this portion of the test files is MMCanMessageHandler_Test, without the Ngo and therefore, needs to include MMCanMsgHndlr_SendMsgFuncCode0099",
+      "file_path": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "thread_context": "/Test/Planning/vs15-master-air-switch-control-test-plan.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing the function header blocks to be compliant with the Coding Standard",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Only did this for half the file. Please add function header blocks for all functions in all files. It appears it only added function header blocks for items that didn't have TEST_GROUP or TEST in front of them. Needs to be done for all functions and test cases/vectors.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Comments from PR3819 were not addressed.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Changes were made to this file so the file header block needs updated accordingly.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Header blocks throughout the file are missing the detailed descriptions.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Function header block is missing the detailed description that is supposed to be after the return.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per coding standard the parameter eInterrupt needs to be heInterrupt since it's a const.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "With what's defined in pin_mux.h for the defines cast to GPIO_Type and the mask that's used here, TEST_GPIO_INDEX_MASK, there will be collisions amongst the GPIO_Type values and therefore produce inaccurate results. Either update the pin_mux.h defines to allow this function to work correctly, or update this function to align with what's defined in pin_mux.h. It would probably be easier to use a 2 dimensional array such that the pGpio parameter is one dimension and the ulPin value is in the other.\n\nNeed to ensure whatever is changed is reflected in the functions using this information and using the tulPinLevels array to ensure accurate representation of the pins.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This looks like it should work, but is really complicated for what it is trying to achieve.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need protections to ensure PinIndex doesn't return an index value outside of the tulPinLevels array size.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "PR3819 had this comment that does not appear to be addressed.\n\nHave more descriptive variable names as this is identical to the parameter with the exception it doesn't have the 's' and it's confusing on what is representing what.\n\nUpdate variable names throughout the file to be descriptive for what they represent.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "tuiAdsNotifyCount is a counter variable and is incremented in ADS1015Q1_NotifyConversionReady and should not be compared against TEST_GPIO_LEVEL_HIGH as that's a define to represent GPIO levels and not counter values.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "tulStubInterruptFlags is a flag to indicate which interrupt flags are set/cleared and should not be compared against TEST_GPIO_LEVEL_HIGH as that's a define to represent GPIO levels and not what tulStubInterruptFlags represents.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test case for HwGpioIntf_Gpio2Comb015IrqHandler when ulPinsFlags does not equal (1 << BOARD_INITPINS_ADC_ALERT_RDY_PIN) to verify the ADS1015Q1_NotifyCOnversionReady function is not executed.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why is handpiece position 0 (HP0) verified here, when the focus is on Master Air Switch (MAS)? Should test one function at a time and not combine functions together. This should be testing HwGpioIntf_GetMasterAirSwitch and ensuring the correct values are returned for all possible values of GPIO_PinRead.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Update test cases such that they fully test all inputs/outputs possibilities along with function parameter ranges (min, mid, max, null pointers, etc.) for each individual function within HW_GPIO_Interface.c with the scope of MAS.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "From PR3819:\n\nThis isn't really testing anything since the pins are set and then cleared. Need to set the pin, do a check, clear the pin, do a check.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Variable name should be thucTestDataFramePayload to follow 20-73-RF-00010",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Variable name should be thucTestRemoteFramePayload to follow 20-73-RF-00010",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Each TEST_GROUP should be per function to have proper grouping of tests and to allow for adequate coverage of test cases, which are not adequately covered with the test cases produced in this test group.",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Incorrect prefix \"htauc\" per coding standard. This is the case for several variables.",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing the detailed description per the coding standard. Update on all function header blocks.",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Test group should be on a function basis to have smaller groups.",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing tests for MMCanMsgHndlr_Initialize",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing tests for MMCanMsgHndlr_Update",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test case is not tested for SendMsgFuncCode0009 and it should be",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "pGpio should follow the coding standard and be \"pkGpio\". Do this everywhere.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "TEST_GROUP should be for each function such that the test group is smaller.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3843,
+      "pr_title": "Add control slice guidance and VS15 Master Air Switch hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "GetAirTransducer and GetCANselect should be their own test cases",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why is this file being stubbed when it's a part of the 081-10016 repo? I don't see anything in it that would require this file to be stubbed",
+      "file_path": "/Test/Unit/support/host_stubs/CanDefinitions.h",
+      "thread_context": "/Test/Unit/support/host_stubs/CanDefinitions.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If a file is changed, the change log needs to be updated, and where needed, the appropriate author added and copyright year updated.",
+      "file_path": "/Application/Code_Application/ErrorHandler.h",
+      "thread_context": "/Application/Code_Application/ErrorHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If a file is changed, the change log needs to be updated, and where needed, the appropriate author added and copyright year updated.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should explicitly include all files utilized in case includes change in these files. For example, MidmarkTypedefs.h should be explicitly included here since the defines from it are utilized.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why does this line and line after (lines 76 and 77) not follow MidmarkTypedefs.h as far as the variable type?",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Header block does not match function declaration (e.g. bRequest is not a parameter, ucPriority is not properly named compared to actual parameter name).",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description of what the function does per the C/C++ Coding Standard. This is true for all function header blocks",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This header was already above and should not be duplicated.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> @<8CA4B324-34F3-65D1-8071-F015C486D9C5> What is our DOD for these unit tests? 100% Line and Branch coverage within InputHandler.c?",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The Switch Status CAN message is not requested, but is sent out automatically when a switch status change occurs. This comment indicates a \"request\" is made.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "From the header block this is being executed to reset the static variables; however, I'm not sure this will reset the \"tbSwitchStatusPendingSend\" variable if it was TRUE from a previous test as that variable is set based upon the sending of CAN message.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "I see no issues currently with this iteration.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to be able to have this set to something other than CAN_STATUS_OK such that the conditional paths for sending of the switch status can be made within InputHndlr_ProcessInputs.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The InputHndlr_ProcessInputs function header block indicates it can return MIDMARK_STATUS__PARAM_RANGE. I do not see it doing that, but because there is a return value that can occur, that return value should be checked as well.\n\nDo this check for all instances of InputHndlr_ProcessInputs.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test group on tests the conditional for \"ulChangedSwitchStatus\", it also needs to check for \"tbSwitchStatusPendingSend\" portion of the conditional to send.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "InputHndlr_ProcessInputs function header block is not reflective of the functionality it is supposed to be doing. At a minimum the \"checks for stuck buttons\" portion needs removed as that is not valid functionality for Value+.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The tucStubCapturedDockStatus value is only equal to TEST_DOCK_SWITCH_MASK because the dock switches are in the lower portion of the switch mask. If they were somewhere else, this would fail because the return value from InputHndlr_GetDockSwitchStatus would have shifted the values such that they were in the lower portion (per the purpose of the function). The expected value should not rely on the fact that the dock switches just happen to be in the correct position for the return of InputHndlr_GetDockSwitchStatus.\n\nAddress this in all test cases.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If we're going to test on a vertical slice basis, then all aspects need to be tested. For example, the MAS status is to be sent out; however, the HW_MMCAN_Interface, MMCanMessageHandler and MMCanMessageHandler_NGO functions associated with sending the MAS status are not unit tested. I would expect them to also be unit tested.\n\nAnd, since it's dealing with a switch status, I would expect the switch handling (SwitchInputHandler, HW_GPIO_Interface, etc.) also tested.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In general, I see functions getting coverage based upon being executed as a part of other tests because the function is called from InputHndlr_ProcessInputs; however, there are not explicit test cases to cover those functions. If those functions are not working properly, then the usage of them in the test cases may cause the usage test case to fail. For example, InputHndlr_GetMasterAirSwitchStatus coverage is purely based upon tests for InputHndlr_ProcessInputs. As an organization when we did unit testing for other projects, we required explicit tests for each function to ensure the function itself is doing what it is intended to do. _Awaiting feedback from other teammates on direction for allowing coverage because a function was called from another function versus explicitly having test vectors for each function._",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "PR description indicates covering MAS for the in-use status as well, but that is not covered in the test cases in the file.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing \"Shaminder Rai\" as an author.",
+      "file_path": "/Application/Code_Application/InputHandler.c",
+      "thread_context": "/Application/Code_Application/InputHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File is missing the coding standard elements. Refer to InputHandler_Tests/AllTests.cpp for proper file commenting layout, etc. as an example.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The file header block should not be specific to a slice, but generic to describe the overall intentions of the file.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File is missing the coding standard elements. Refer to InputHandler_Tests/InputHandler_Test.cpp for proper file commenting layout, etc. as an example.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "To follow the coding standard \"magic numbers\" should not be used. Please update to have an indication of what the specific values mean (e.g. why 32?)",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Have more descriptive variable names as this is identical to the parameter with the exception it doesn't have the 's' and it's confusing on what is representing what.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test group is partially testing several functions. Each function that pertains to Master Air Switch functionality needs to be tested explicitly for all of the inputs/outputs that it can have along with parameter value checks (e.g. NULL pointers, minimum, middle, maximum values for each parameter, etc.).",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This isn't really testing anything since the pins are set and then cleared. Need to set the pin, do a check, clear the pin, do a check.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File is missing the coding standard elements. Refer to InputHandler_Tests/AllTests.cpp for proper file commenting layout, etc. as an example.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The file header block should not be specific to a slice, but generic to describe the overall intentions of the file.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3819,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File is missing the coding standard elements. Refer to InputHandler_Tests/InputHandler_Test.cpp for proper file commenting layout, etc. as an example.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "The INPUT_HNDLR_STATUS_TYPE is no longer named this and was removed in v00.02.01 of the code. \nIn InputHandler.h:\n ![image.png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/f2f76b5a-a912-470e-be11-eb4d51f00793/pullRequests/3804/attachments/image.png)",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This is concerning on what version of code the AI is using since in this PR the value is removed. Also, when going into the PR the pipeline should have ran and this shouldn't have built, correct?",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 3,
+      "reviewer_name": "Micah Rairdon",
+      "content": "Test asboluticly (<-- intentional misspelling to prove I'm not a robot) should have caught this...\n\nSeems the makefile for the tests was a static list of test files to be run and the new test file wasn't added to the makefile. I'm including a fix in this PR to make that list of test files dynamic so we don't have to worry about that again.",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 4,
+      "reviewer_name": "Micah Rairdon",
+      "content": "ELI5 version:\n\nThe pipeline did run, but it was only looking at one old test folder. The new `InputHandler` test folder existed in git, but the Makefile still had a hard-coded list of files, so the new test was never compiled. If a file is never compiled, CI cannot complain about bad code inside it.\n\nOld behavior:\n\n```text\nPR adds new test file\n        |\n        v\nTest/Unit/Makefile had a static list\n        |\n        +--> build ConfigurationContainer tests\n        |\n        +--> skip InputHandler tests completely\n        |\n        v\npipeline says \"green\"\n```\n\nWhat we changed:\n\n```text\nfind every *_Tests folder\n        |\n        v\nbuild each test suite automatically\n        |\n        +--> ConfigurationContainer_Tests\n        |\n        +--> InputHandler_Tests\n        |\n        v\nif any suite does not compile, pipeline fails\n```\n\nSo the fix in this commit was not to change the `InputHandler` test itself yet. The fix was to change the test build plumbing so new test folders are no longer invisible unless someone manually wires them in.\n\nIn plain English: before, we had a checklist with one item written on it. We added a second toy to inspect, but forgot to add it to the checklist, so the inspector never looked at it. Now the inspector walks the room and finds every toy automatically.\n\nI pushed that Makefile change in commit `5cdf1cb` only. I intentionally left the `InputHandler` test code unchanged so the next CI run can prove the point by failing instead of silently passing.\n\nOne important detail: on Ubuntu, the newly-exposed `InputHandler` suite currently fails even earlier than this stale API usage because `InputHandler.c` pulls in a `CanDefinitions.h` include that does not match the actual file casing in the API checkout. After that is addressed, the outdated `INPUT_HNDLR_STATUS_TYPE` and `InputHndlr_ProcessInputs ( &eStatus )` calls are still real compile errors that also need to be fixed.\n\nNet result: yes, the earlier green build was misleading, and the reason was build configuration, not that the code was actually valid. The replacement unit-test build is now queued and should verify that the suite is no longer being skipped.\n\n\ud83e\udd16",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "InputHndlr_ProcessInputs now in code is a void parameter value not a status pointer, fix all references in this file to that function!\n ![image (2).png](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/f2f76b5a-a912-470e-be11-eb4d51f00793/pullRequests/3804/attachments/image%20%282%29.png)",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> Found the following issues from rebasing the code application, it seems that the changes to the below defines and function parameters did not get updated within the Test files. On top of this is it possible to run these generated unit tests to make sure they work prior to full approval?",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3804,
+      "pr_title": "Add CppUTest unit tests for InputHandler MAS behavior (AB#14454, AB#14464, AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Header block needs to be more like the function header blocks in ConfigurationContainer_Test.cpp",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The folder structure the new files are going to is incorrect. Input Handler files should be gong into Value_Plus_Unit_Application_081-10035-00/Test/Unit/InputHandler_Tests",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The file names for the files being added are incorrect. The AllTests file should be AllTests.cpp and contain all tests associated with Input Handler file. Then the actual Input Handler test files should be InputHandler_Test.cpp",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to use the skills that Micah created to have populated per our coding standard.",
+      "file_path": "/test/Application/InputHandler/AllTests_DockSwitchGating.cpp",
+      "thread_context": "/test/Application/InputHandler/AllTests_DockSwitchGating.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to use the skills that Micah created to have populated per our coding standard.",
+      "file_path": "/test/Application/InputHandler/test_InputHandler_MAS_DockSwitchGating.cpp",
+      "thread_context": "/test/Application/InputHandler/test_InputHandler_MAS_DockSwitchGating.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should not be stubbing functions that are readily available for use in the library files.",
+      "file_path": "/test/Application/InputHandler/test_InputHandler_MAS_DockSwitchGating.cpp",
+      "thread_context": "/test/Application/InputHandler/test_InputHandler_MAS_DockSwitchGating.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3797,
+      "pr_title": "Add CppUTest unit tests for MAS dock switch gating (AB#14474)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be merging to the MAS feature branch and not develop as develop is only for items that are completed.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3718,
+      "pr_title": "Add Unity/Ceedling-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Typically pipeline .yaml files go into a dedicated Pipelines repository, rather than the actual project.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3718,
+      "pr_title": "Add Unity/Ceedling-based unit test infrastructure",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "We'll want to keep the pipeline files with the pipeline repository. Vance Leeper's team has been handling the pipeline and has a spot in the yaml file to kickoff the unit test tool.  We would have to have the tool on the build server to kick off the tool; however, Micah indicated we wouldn't some how based upon this file.",
+      "file_path": "/azure-pipelines/unit.yaml",
+      "thread_context": "/azure-pipelines/unit.yaml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3718,
+      "pr_title": "Add Unity/Ceedling-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should this be within the pipeline?",
+      "file_path": "/azurepipelines-coverage.yml",
+      "thread_context": "/azurepipelines-coverage.yml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3718,
+      "pr_title": "Add Unity/Ceedling-based unit test infrastructure",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Same comments on this PR as I do the CppUTest PR in regards to the file stubs and organization.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3815,
+      "pr_title": "Build home-page hardware-in-the-loop validation framework",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Hopefully, I can write this once for the entire PR... please update the file header with author and change history entries for any modified files.",
+      "file_path": "/Application/QML/Widgets/ChairAndLightButtons.qml",
+      "thread_context": "/Application/QML/Widgets/ChairAndLightButtons.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3815,
+      "pr_title": "Build home-page hardware-in-the-loop validation framework",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I've seen this a few times... when is an \"id\", an \"objectName\", or \"hilId\" needed.  I don't see consistent adding of these tags across all the files.",
+      "file_path": "/Application/QML/Popup_Timer.qml",
+      "thread_context": "/Application/QML/Popup_Timer.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3815,
+      "pr_title": "Build home-page hardware-in-the-loop validation framework",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I noticed that all the \"sync\" calls have been removed.  For assurance that the data is all written, please add them back to the end of each \"cp\" call.",
+      "file_path": "/Application/Tools/Systemd Integration/081-10036-00/midmark-install-NGO-app.sh",
+      "thread_context": "/Application/Tools/Systemd Integration/081-10036-00/midmark-install-NGO-app.sh",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3815,
+      "pr_title": "Build home-page hardware-in-the-loop validation framework",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Can all the python and bash scripts have file headers and explanations like the unit tests?",
+      "file_path": "/Test/Hardware/run-hardware-hil.sh",
+      "thread_context": "/Test/Hardware/run-hardware-hil.sh",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3815,
+      "pr_title": "Build home-page hardware-in-the-loop validation framework",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I'm a bit out of my element with Squish, so I can't really comment on any of the python scripts.  I will defer to David's experience with Squish for the review of these files.",
+      "file_path": "/Test/Hardware/squish/suite_081_10036_00_hil/tst_home_page_hil/test.py",
+      "thread_context": "/Test/Hardware/squish/suite_081_10036_00_hil/tst_home_page_hil/test.py",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Is this called automatically from the unit test environment, or does it need to be explicitly called by a test function?  I don't see it called in run-host-tests.sh.",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This is confusing, as it looks to be both a test of functionality and reused in 2 tests below (like a helper function).  Is it a test or is it a helper function?   If it is a test, the function name should start with \"test_\".  If it is a helper function, I'd prefer that be clearly stated in the function description (there are other helper functions above, like createPage, destroyPage, and cleanup that are more self-explanatory, so I am okay if their function headers don't specifically mention them being helper functions).",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Sorry that I missed this earlier, but your full name (first and last) has to be here so that the initials in the file history section can be attributed to the correct author.  [This is true for all File Headers, so please update them all]",
+      "file_path": "/Test/Unit/QtQuickTest/main/main_Test.cpp",
+      "thread_context": "/Test/Unit/QtQuickTest/main/main_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Your full name (first and last) has to be added here so that the initials in the file history section can be attributed to the correct author.",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Your full name (first and last) has to be added here so that the initials in the file history section can be attributed to the correct author.",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "function headers are needed in these global/static functions.",
+      "file_path": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "missing function headers on these static/global functions.  Be sure to include appropriate function header entries for each parameter and return type.",
+      "file_path": "/Test/Unit/QtTest/rxworker/rxworker_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/rxworker/rxworker_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This file needs the full complement of file and function headers.",
+      "file_path": "/Test/Unit/QtTest/messagehandler/clearmemoryhandler_stub.cpp",
+      "thread_context": "/Test/Unit/QtTest/messagehandler/clearmemoryhandler_stub.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This file needs the full complement of file and function headers.",
+      "file_path": "/Test/Unit/QtTest/messagehandler/firmwareupgradehandler_stub.cpp",
+      "thread_context": "/Test/Unit/QtTest/messagehandler/firmwareupgradehandler_stub.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Missing function headers with parameter descriptions for these global/static functions.",
+      "file_path": "/Test/Unit/QtTest/messagehandler/messagehandler_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/messagehandler/messagehandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Is there a reason setIsRaised ( true ) isn't called here?",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 3,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "I'm looking at screensaverpresenter.cpp at the top of develop branch. There's no turnOnScreenSaver(), but there's raiseScreenSaver(), which calls setRaised(true). Or am I looking at wrong place?",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Function headers across this file are still lacking content.",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Function headers across this file are still lacking content.",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Not explicitly required, but I prefer constructors to be at the top of a file",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 2,
+      "reviewer_name": "Jason Siefring",
+      "content": "There are many instances of constructors throughout this file that are not at the top of the file.",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3842,
+      "pr_title": "VS15 Master Air Switch pilot guidance and tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why are there files like firmwareupgradehandler, clearmemoryhandler etc included here when this is supposed to be Master Air Switch related?",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Here the type cast is uint8, which matches the parameter type.",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Here the type cast is uint32, which is for the same variable as above and does not match the parameter type.  Although I don't think it matters in this case, I wonder why the type definition is not honored?",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 2,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "I suppose it is because it tries to compare it to value produced by toUInt(), which is uint32",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Type is quint8",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Is it connecting the Spy after the first call to setPresetProgrammingStatus() so it doesn't have to clear it?  I guess this is okay, but does not match the approach taken above when a method is called twice.  The lack of consistency doesn't affect the test outcome, but bothers me :)",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I see this throughout the tests on this file...  The happy path is being tested (with passed in values), but not the edge cases (what if the light intensity was set with a value of \"255\"? Then \"256\"?",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Why wasn't \"verify(pageManager.welcomeTextItem() !== null)\" called here, but it was in the previous function?",
+      "file_path": "/tests/qml/home/tst_Home.qml",
+      "thread_context": "/tests/qml/home/tst_Home.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Gabe Skidmore",
+      "content": "Can a comment be added before the tests describing what is being tested and the purpose of the test?",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 6,
+      "reviewer_name": "Gabe Skidmore",
+      "content": "While I would generally agree that the names should be self-documenting, I wouldn\u2019t mind the comments, since this is the first time we\u2019re performing unit testing with Qt, and I\u2019d like to understand the agent\u2019s thinking more clearly when creating the unit tests.",
+      "file_path": "/tests/chairandlight/tst_chairandlight.cpp",
+      "thread_context": "/tests/chairandlight/tst_chairandlight.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "How are we handling our file headers with these automated changes?  When a file changes, an author needs to be added if it is a new entity.",
+      "file_path": "/NGO/QML/Home.qml",
+      "thread_context": "/NGO/QML/Home.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "We also have a change history that needs to be updated by said author.",
+      "file_path": "/NGO/QML/Home.qml",
+      "thread_context": "/NGO/QML/Home.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Gabe Skidmore",
+      "content": "The pipeline currently triggers on pushes to develop (trigger: develop, pr: none), meaning tests run after a merge, not during PR validation. Is that intentional, or should this run on PRs targeting develop instead? As we add more test suites per epic/PBI, catching failures before merge would prevent broken code from reaching develop.",
+      "file_path": "/pipelines/pr-validation.yml",
+      "thread_context": "/pipelines/pr-validation.yml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "@<7FB423FD-710B-6AF0-A40D-83362B5DC247> @<819F9369-DAC5-6319-819A-63DB26269133> if the folder structure is being changed there's a possibility you will need to update your individual qtcreator build settings for your Release configuration.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "I don't think this is needed anymore because our new build pipeline signs the packages. Can likely be removed later.",
+      "file_path": "/Pipelines/Display_081-10036-00__Remote_Signing.bat",
+      "thread_context": "/Pipelines/Display_081-10036-00__Remote_Signing.bat",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "I don't think this is needed anymore because our new build pipeline signs the packages. Can likely be removed later.",
+      "file_path": "/Pipelines/081-10036-00_Remote_Signing.yml",
+      "thread_context": "/Pipelines/081-10036-00_Remote_Signing.yml",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Please set the version for all the unit test files to be version 00.03.11",
+      "file_path": "/Test/Unit/QtQuickTest/home/Home_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/home/Home_Test.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Please set the version for all the unit test files to be version 00.03.11",
+      "file_path": "/Test/Unit/QtTest/chairandlight/chairandlight_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlight/chairandlight_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3762,
+      "pr_title": "Add Qt tests and PR coverage pipeline",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Please set the version for all the unit test files to be version 00.03.11",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3823,
+      "pr_title": "Add Display unit tests for MAS dock switch gating (AB#14507)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Code changes need to be merged in on Bhagesh's PR instead of within this one.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3823,
+      "pr_title": "Add Display unit tests for MAS dock switch gating (AB#14507)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "What is the rationale for the decision on the scope of this overall unit test effort?  The MAS switch is communicated to the Display over the CAN bus, which definitely gets converted into a SwitchStatusMessage, but why aren't we testing the relevant sections of this path (in their own test files).  We have the CanDevice, which I can see not testing as it is more hardware interaction level, but we have the RxWorker class that has to receive messages from the CAN bus, as well as the MessageHandler class that has to determine that the message is a SwitchStatus message and is the one that ultimately emits the signal that the MAS status has been received.",
+      "file_path": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3823,
+      "pr_title": "Add Display unit tests for MAS dock switch gating (AB#14507)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This seems very weird to me, as the second variable is just an exact copy of the first variable (they are both set to message.masterAirSwitchStatus).  Why is it here?",
+      "file_path": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/switchstatus/switchstatus_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Missing file history section (see Home_Test.qml in PR3762)",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Missing function headers (see Home_Test.qml in PR3762)",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "If changes are made to the file since last commit, shouldn't the file history be updated?",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Change history update?",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Should we be testing toasts now?  It looks like all the PresenterToast functionality is stubbed out in homeqmltestsupport_Test.cpp, so is this actually testing it anyway?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Is this testing enough of the signal path that originates from MessageHandler, or is that covered in other UnitTest PRs?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Somewhere there should be a test for the call to set the Backlight value to 0%",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This is a good idea for defining a base state/condition for each unit test.  Why don't any of the unit tests call this?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This should be set to false before this test to ensure it was toggled.   I don't see where this is initialized to false (not even in the init() function above, if it were to be called.",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "How does this test ensure the correct path to setting the backlight to 0%?  Shouldn't the \"/sys/class/backlight/backlight/brightness\" path also be checked?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Both of these values should be set to true before this test is run to ensure that their values were changed by the handling of the emitted signal.",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3824,
+      "pr_title": "Add Display unit tests for MAS OFF standby transition (AB#14487)",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "More of a question than a suggestion - should not this method be named emitClearVolatileBienAirSettingsCalloutChanged(), like the one right above it?",
+      "file_path": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "thread_context": "/Test/Unit/Common/homeqmltestsupport_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "@<819F9369-DAC5-6319-819A-63DB26269133> @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> I don't think it is a good idea to implement unit tests on code that is still on an active PR. If the code needs changed (which it does in this case) it makes the unit tests obsolete. We need to wait on this until the Screensaver bug fix is correctly merged in",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> Where are the pipeline runs for this PR? The one I see shows results for chairandlight_cpp, which is not what I would expect",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This is what I find hard about having 3 separate PRs for the same Vertical Slice.  this file does not have any function headers, but the one for PR 3824 does.  How do we ensure that the merge will adequately take the correct change from each of these 3 PRs if I don't review the final output of the merge?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Why is this test in the MAS ON tests?  It is raising the MAS OFF signal.  It is also not named correctly (test_<descriptiveNameOfTest>).  Lastly, I believe this test is already covered by test_masterAirOffLoadsOffScreenAndDisablesToasts in PR3824",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 2,
+      "reviewer_name": "Adam Albert",
+      "content": "Hmm; this looks like a form of an Initialization function of the tests below.  Instead of driveToOffScreen, I'd prefer to see a preMASUnitTestInit() function, or something similar, for consistency with the other tests in this aggregate file (once merged).",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This call check appears to be out of date with the latest code changes to fix the bug",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This unit test should also check the path that was written to file and not just the value (7)",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Missing a test case where {harness.isOffScreenLoaded = false} and then the MAS signal is emitted.  There is a code path for that, but nothing changes.  Why isn't that checked?",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "No version history entries for initial release",
+      "file_path": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/main/Main_Test.qml",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3825,
+      "pr_title": "Add Display unit tests for MAS ON return-to-use transition (AB#14497)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "No version history entries for initial release",
+      "file_path": "/Test/Unit/QtQuickTest/main/main_Test.cpp",
+      "thread_context": "/Test/Unit/QtQuickTest/main/main_Test.cpp",
+      "category": "nitpick_style"
+    }
+  ]
+}

@@ -76,6 +76,7 @@ def _list_pull_requests_page(
     *,
     status: str,
     min_time_iso: str | None = None,
+    max_time_iso: str | None = None,
     skip: int = 0,
     top: int = 100,
 ) -> list[dict]:
@@ -87,6 +88,8 @@ def _list_pull_requests_page(
     }
     if min_time_iso is not None:
         params["searchCriteria.minTime"] = min_time_iso
+    if max_time_iso is not None:
+        params["searchCriteria.maxTime"] = max_time_iso
 
     url = _pull_requests_url(settings, repository_id)
     with _pat_client(settings) as client:
@@ -101,6 +104,7 @@ def list_pull_requests_all_pages(
     *,
     status: str,
     min_time_iso: str,
+    max_time_iso: str | None = None,
     page_size: int = 100,
 ) -> list[dict]:
     results: list[dict] = []
@@ -111,6 +115,7 @@ def list_pull_requests_all_pages(
             repository_id,
             status=status,
             min_time_iso=min_time_iso,
+            max_time_iso=max_time_iso,
             skip=skip,
             top=page_size,
         )
@@ -126,6 +131,7 @@ def list_active_and_completed_pull_requests_since(
     repository_id: str,
     *,
     min_time_iso: str,
+    max_time_iso: str | None = None,
     page_size: int = 100,
 ) -> list[dict]:
     active = list_pull_requests_all_pages(
@@ -133,6 +139,7 @@ def list_active_and_completed_pull_requests_since(
         repository_id,
         status="active",
         min_time_iso=min_time_iso,
+        max_time_iso=max_time_iso,
         page_size=page_size,
     )
     completed = list_pull_requests_all_pages(
@@ -140,6 +147,7 @@ def list_active_and_completed_pull_requests_since(
         repository_id,
         status="completed",
         min_time_iso=min_time_iso,
+        max_time_iso=max_time_iso,
         page_size=page_size,
     )
     by_id: dict[int, dict] = {}
@@ -164,6 +172,43 @@ def list_pull_request_threads(
         response = client.get(url, params=params)
     _raise_for_ado(response, f"Listing threads for PR {pull_request_id}")
     return list(response.json().get("value", []))
+
+
+def list_pull_request_updates(
+    settings: Settings,
+    repository_id: str,
+    pull_request_id: int,
+) -> list[dict]:
+    url = (
+        f"{_project_root(settings)}/_apis/git/repositories/"
+        f"{repository_id}/pullrequests/{pull_request_id}/updates"
+    )
+    params = {"api-version": settings.api_version}
+    with _pat_client(settings) as client:
+        response = client.get(url, params=params)
+    if response.status_code == 404:
+        return []
+    _raise_for_ado(response, f"Listing updates for PR {pull_request_id}")
+    return list(response.json().get("value", []))
+
+
+def list_pull_request_reviewers(
+    settings: Settings,
+    repository_id: str,
+    pull_request_id: int,
+) -> list[dict]:
+    url = (
+        f"{_project_root(settings)}/_apis/git/repositories/"
+        f"{repository_id}/pullrequests/{pull_request_id}/reviewers"
+    )
+    params = {"api-version": settings.api_version}
+    with _pat_client(settings) as client:
+        response = client.get(url, params=params)
+    if response.status_code == 404:
+        return []
+    _raise_for_ado(response, f"Listing reviewers for PR {pull_request_id}")
+    data = list(response.json().get("value", []))
+    return data
 
 
 def list_pull_requests(
