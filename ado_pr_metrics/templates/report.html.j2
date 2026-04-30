@@ -124,6 +124,42 @@
       font-weight: 500;
       word-break: break-word;
     }
+    .report-view-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .report-view-button {
+      appearance: none;
+      border: 1px solid var(--panel-blue);
+      border-radius: 999px;
+      background: var(--card-white);
+      color: var(--panel-blue);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      padding: 0.55rem 1rem;
+      transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+    .report-view-button:hover,
+    .report-view-button:focus-visible {
+      box-shadow: 0 0 0 3px rgba(15, 108, 189, 0.18);
+      outline: none;
+    }
+    .report-view-button[aria-pressed="true"] {
+      background: linear-gradient(180deg, var(--panel-blue) 0%, var(--panel-blue-deep) 100%);
+      color: #fff;
+    }
+    @media (max-width: 32rem) {
+      .report-view-toggle {
+        flex-direction: column;
+      }
+      .report-view-button {
+        width: 100%;
+      }
+    }
     .header-report-date {
       justify-self: end;
       align-self: start;
@@ -209,6 +245,9 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+    }
+    .repo-body.repo-body-overall > .repo-metrics-column {
+      grid-column: 1 / -1;
     }
     @media (max-width: 40rem) {
       .repo-body {
@@ -402,7 +441,7 @@
       stroke: var(--bar-track);
     }
     .metric-donut-fill {
-      stroke: var(--bar-fill);
+      stroke: var(--metric-donut-fill, var(--bar-fill));
       stroke-linecap: round;
     }
     .metric-donut-value {
@@ -414,7 +453,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--accent);
+      color: var(--metric-donut-fill, var(--accent));
       line-height: 1.1;
       text-align: center;
       padding: 0.2rem;
@@ -536,12 +575,9 @@
     }
     .ca-body {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.7rem;
       align-items: start;
-    }
-    @media (max-width: 48rem) {
-      .ca-body { grid-template-columns: minmax(0, 1fr); }
     }
     .ca-card {
       background: var(--card-white);
@@ -557,6 +593,16 @@
       color: var(--muted);
       margin: 0 0 0.5rem;
       text-align: center;
+    }
+    .ca-breakdown-donuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 72rem) {
+      .ca-breakdown-donuts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
     .ca-bar-chart {
       display: flex;
@@ -685,11 +731,14 @@
       text-align: center;
       padding: 1rem 0;
     }
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
-{% macro pct_donut(bar_pct, pct_display, detail, label_for_a11y) %}
+{% macro pct_donut(bar_pct, pct_display, detail, label_for_a11y, fill_color=None) %}
 <div class="metric-donut-block">
-  <div class="metric-donut-ring{% if bar_pct is none %} na{% endif %}" role="img" aria-label="{{ label_for_a11y }}: {{ pct_display }}. {{ detail }}">
+  <div class="metric-donut-ring{% if bar_pct is none %} na{% endif %}"{% if fill_color %} style="--metric-donut-fill: {{ fill_color }};"{% endif %} role="img" aria-label="{{ label_for_a11y }}: {{ pct_display }}. {{ detail }}">
     <svg viewBox="0 0 40 40" class="metric-donut-svg" aria-hidden="true" focusable="false">
       <circle class="metric-donut-track" cx="20" cy="20" r="15.5" fill="none" stroke-width="4" />
       {% if bar_pct is not none %}
@@ -726,8 +775,19 @@
       </div>
     </div>
 
+    {% if comment_analysis is defined and comment_analysis %}
+    <div class="report-view-toggle" role="group" aria-label="Report view">
+      <button class="report-view-button" type="button" data-report-view="metrics" aria-controls="pr-metrics-view" aria-pressed="true">
+        Pull Request Review Metrics
+      </button>
+      <button class="report-view-button" type="button" data-report-view="comments" aria-controls="reviewer-comment-analysis-view" aria-pressed="false">
+        Reviewer Comment Analysis
+      </button>
+    </div>
+    {% endif %}
+
     {% set show_overall_approver_assignment_review_chart = false %}
-    <section class="repos" aria-label="Metrics by repository">
+    <section id="pr-metrics-view" class="repos" aria-label="Metrics by repository">
       {% for repo in repos %}
       <article class="repo-panel">
         <h2 class="repo-title">{{ repo.name }}</h2>
@@ -836,7 +896,7 @@
     </section>
 
     {% if comment_analysis is defined and comment_analysis %}
-    <section class="comment-analysis-section" aria-label="Reviewer comment analysis">
+    <section id="reviewer-comment-analysis-view" class="comment-analysis-section" aria-label="Reviewer comment analysis" hidden>
       <div class="ca-panel">
         <h2 class="ca-title">Reviewer Comment Analysis</h2>
 
@@ -844,14 +904,11 @@
         <div class="ca-body">
           <div class="ca-card">
             <h3>Comment Breakdown ({{ comment_analysis.classified_total }} classified)</h3>
-            <div class="ca-bar-chart">
+            <div class="ca-breakdown-donuts">
               {% for cat in comment_analysis.categories %}
-              <div class="ca-bar-row">
-                <span class="ca-bar-label">{{ cat.label }}</span>
-                <div class="ca-bar-track">
-                  <div class="ca-bar-fill" style="width: {{ cat.pct }}%; background: {{ cat.color }};"></div>
-                </div>
-                <span class="ca-bar-value">{{ cat.count }} ({{ cat.pct }}%)</span>
+              <div class="metric-block">
+                <h3>{{ cat.label }}</h3>
+                {{ pct_donut(cat.pct, cat.pct ~ "%", cat.count ~ " comments", cat.label, cat.color) }}
               </div>
               {% endfor %}
             </div>
@@ -932,5 +989,30 @@
       ado-pr-metrics
     </footer>
   </div>
+  <script>
+    (() => {
+      const viewButtons = Array.from(document.querySelectorAll(".report-view-button"));
+      const views = {
+        metrics: document.getElementById("pr-metrics-view"),
+        comments: document.getElementById("reviewer-comment-analysis-view"),
+      };
+
+      const showView = (selectedView) => {
+        viewButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.reportView === selectedView));
+        });
+
+        Object.entries(views).forEach(([viewName, section]) => {
+          if (section) {
+            section.hidden = viewName !== selectedView;
+          }
+        });
+      };
+
+      viewButtons.forEach((button) => {
+        button.addEventListener("click", () => showView(button.dataset.reportView));
+      });
+    })();
+  </script>
 </body>
 </html>

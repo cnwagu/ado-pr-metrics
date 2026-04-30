@@ -104,7 +104,7 @@ If you change metric logic or Python formatting, run a fresh live fetch and over
 
 Take `report/comments.json` and prompt the AI to classify each reviewer comment into one of:
 
-- `nitpick_style`
+- `nitpick_style` (displayed as Style / Standard)
 - `minor_suggestion`
 - `significant_issue`
 - `clarification`

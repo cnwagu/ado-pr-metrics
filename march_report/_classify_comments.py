@@ -3,7 +3,7 @@ Classify all reviewer comments from comments.json into categories.
 Output: report/classified-comments.json
 
 Categories:
-  nitpick_style       - Formatting, naming, whitespace, header blocks, style preferences
+  nitpick_style       - Style / standard items: formatting, naming, headers, coding standards
   minor_suggestion    - Small improvements that don't affect correctness
   significant_issue   - Logic errors, bugs, missing functionality, architectural problems
   clarification       - Questions or requests for explanation, not actual change requests

@@ -1,0 +1,3514 @@
+{
+  "comments": [
+    {
+      "pr_id": 3993,
+      "pr_title": "PBI #15171: Light Controls SAS Update (081-10018-02 + 081-10036-02) \u2014 VS17 (re-targeted to feature/LightControls)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "I see it added the SSYS-ID's at the end, however this isn't consistent with the rest of the doc. Can we keep the formatting the same (this includes all the other sections that were added)?",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3993,
+      "pr_title": "PBI #15171: Light Controls SAS Update (081-10018-02 + 081-10036-02) \u2014 VS17 (re-targeted to feature/LightControls)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This is too specific for the SAS. We don't include how errors are generated at this level, so I would recommend removing this line.\nError handling at this level is already handled in 2.6.",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3993,
+      "pr_title": "PBI #15171: Light Controls SAS Update (081-10018-02 + 081-10036-02) \u2014 VS17 (re-targeted to feature/LightControls)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This is too specific for the SAS. We don't include when and where to send reception statuses at this level, so I would recommend removing this line.",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3993,
+      "pr_title": "PBI #15171: Light Controls SAS Update (081-10018-02 + 081-10036-02) \u2014 VS17 (re-targeted to feature/LightControls)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This appears to have already been covered in the old text for 2.2.1.3: \n\"Toggle a Midmark light\u2019s composite setting using touch screen and CAN light message\"\n\nPerhaps we can just remove this line and reword 2.2.1.3 (see 2.2.1.3 comment for suggested rewording).",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3993,
+      "pr_title": "PBI #15171: Light Controls SAS Update (081-10018-02 + 081-10036-02) \u2014 VS17 (re-targeted to feature/LightControls)",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This line gets into a lot of unnecessary detail at this level. Specifically, it is implied that the composite toggle is the only light user input since no other toggles are mentioned. In addition, broadcasting the light state should already be covered in the user input CAN message. Could it be reworded to something like the following:\n\"Toggle a Midmark light\u2019s composite setting using touch screen, CAN light message, and CAN user input message\"",
+      "file_path": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10018/02/constituents/sas_document/document.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I'm not sure how David is handling these performance requirements, but the Display is not a RTOS and timing cannot be guaranteed down to the millisecond.  Also, USER_INPUTS_MSG_PERIODIC_RATE needs to be defined somewhere for the tester to compare against (maybe reference 081-10016-03?)",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Definition?",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I would run this past David, since this will eventually be integrated into one big STS and the style should be similar, but I believe David usually provides what this message should look like on the CAN bus so that the tester knows what exact value to compare the results to.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "What does this look like (at the hexadecimal level)?",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "David Edelmann",
+      "content": "Where are the other steps",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Usually try to avoid referencing/performing test steps from another requirement as if these steps were to change, then this test would be affected.",
+      "file_path": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "thread_context": "/document-sets/081-10036/04/constituents/sts_workbook/worksheets/test-steps.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3958,
+      "pr_title": "PBI #15170: Light Controls STS Update (081-10018-04 + 081-10036-04) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Change the target of this PR. We must merge into a feature branch rather than directly to main",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "I need your assistance viewing this.  I tried loading this into VS Code with plantUML extension, but I can't get a picture.\n\nI'm not sure what I am reviewing here.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 3,
+      "reviewer_name": "Adam Albert",
+      "content": "Thank you very much.  I ended up getting my VS Code working properly and was able to generate the sequence diagram.  I have put all my requested changes into a Teams chat message to you, since I felt it made more sense than trying to mark up the markup file.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why are we still referencing the png? After edits are made the png and reference within .md should be deleted as they are obsolete.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 3,
+      "reviewer_name": "Adam Albert",
+      "content": "I'm not sure what is supposed to be here vs not, but I got my issue resolved and don't need the PNG file anymore.  It can be deleted if it is not already.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 5,
+      "reviewer_name": "Adam Albert",
+      "content": "@<02820A94-16ED-61FC-B826-707A1732AD66> I am good with this, but don't want to resolve your comment for you.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 6,
+      "reviewer_name": "Jason Siefring",
+      "content": "My understanding is the pngs are here as a baseline from the Visio documents. We are converting the visio diagrams into plantUML format. When you go to make a change to a specific tab, you convert everything to plantUML, make the necessary changes for your vertical slice, and then delete the reference png, as it is no longer relevant to how the SDS looks anymore. With this change, I am not seeing any plantUML diagrams, or rather any changes to this .md other than removing the png.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 7,
+      "reviewer_name": "Jason Siefring",
+      "content": "If no changes are required for the can-gui-processing diagrams, then I think all changes for these files should be reverted",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Sorry for my slow startup on this one, but now I see that you have updated the sequence diagram for CAN & GUI Processing and replaced it with the Light Controls sequence diagram.  This is a NO NO.   We still need the content of the CAN & GUI Processing tab.\n\nThis PR should be making a new tab called \"Light Control\" (or something similar) and this new sequence diagram should be housed there.\n{Note: the name on the top of the sequence diagram/plantUML needs to be updated to reflect the name of the page you end up using.]",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/can-gui-processing.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "I don't think we need this png. The pngs only come as screenshots from visio to use as a baseline for review. Upon making a change to a diagram in plantUML format, the png can be deleted as it is no longer relevant or up to date",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.png",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.png",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This is correct, and I am good with it being a new page in the SDS.   However, there is another sequence diagram for the Light Controls as part of the \"Chair Sequence\" page.  The Composite Light information on that page is already covered by this diagram, so the only change to the \"Chair Sequence\" page would be to remove the \"Manual Light activation/deactivation\" diagram.  Or, if we like having it there as well, that sequence diagram needs to be updated to send a User Inputs message upon releasing the light button.",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 3,
+      "reviewer_name": "Adam Albert",
+      "content": "I'm okay with option 3 this time, as the clean-up is minor and can be done with the Chair Vertical Slice (VS16).  However, as a general statement, I do not agree with the \"one slice, one set of pages\" pattern for the SDS.  If information is relevant, it should be addressed everywhere as part of the work on that slice, regardless of the number of pages that information appears on (do it all at once while the information is fresh in our heads).",
+      "file_path": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.md",
+      "thread_context": "/document-sets/081-10036/03/constituents/sds_diagrams/pages/light-control.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Change the target of this PR. We must merge into a feature branch rather than directly to main",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This should follow the wording of the other sections:\n\"NGO Unit System SRS:",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3957,
+      "pr_title": "PBI #15172: Light Controls SDS Update (081-10018-03 + 081-10036-03) \u2014 VS17",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "I see it added the SSYS-ID's at the end, however this isn't consistent with the rest of the doc. Can we keep the formatting the same (this includes all the other sections that were added)?",
+      "file_path": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "thread_context": "/document-sets/081-10018/03/constituents/sds_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3908,
+      "pr_title": "Add review-bundle builder + pipeline to auto-publish zip on merge to main",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why are there actual documentation changes present in this PR? Does it need rebased or merged with main?",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Correct information, not meant to be in column labels though",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 3,
+      "reviewer_name": "Antonio Fiori",
+      "content": "No the entire header should be here,  with all changes and the columns that you had previously. It just wasn't in the correct row, originally. Please revert back to the correct format.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Should only have on PREPARED BY in cover page",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 3,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Incorrect, you misinterpreted what I meant when I said it should only have one prepared by in cover page. everything else in the cover page was fine, the issue was that there was 4 mentions of prepared by when I only wanted one to be in the document",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Blocker: Table of Contents should keep links",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Keep Part Number and Part Name",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Did not pull in the autofill name of product: UNIT VALUE PLUS DOCTORS DISPLAY APPLICATION.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "All Software units need their section numbers kept in such as #### 2.2.1 AIR TURBINE as well as their subsections like ##### 2.2.1.1 SRS IDs associated...",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Sections need labeled.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add sections lables for SOUP, BSP and the desciption.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Keep formatting that helps markdown stay readable similar to the .docx version",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Label Hardware Interaction with section numbers",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Format and label sections with the respective section number as well as subsections.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Add image references to each figure",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "This subsection is bolded in the Word doc which I believe why it's being formatted differently than the rest of the markdown. Should this just follow the formatting of the rest of the markdown, or does it not matter?",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 2,
+      "reviewer_name": "Jared Burton",
+      "content": "Never mind, the rest of the document uses this format.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3994,
+      "pr_title": "Refresh NGO Agile baselines for 081-10018, 081-10035, and 081-10036",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "I noticed for this (and all proceeding figures) do not use the naming convention of \"Figure ###\". Should it use the correct naming convention, or continue to just use \"1\"?",
+      "file_path": "/reference-material/agile-plm/081-10018/081-10018-11/readable/081-10018-11.docx/document.md",
+      "thread_context": "/reference-material/agile-plm/081-10018/081-10018-11/readable/081-10018-11.docx/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "These do not map to the USER INPUTS MESSAGE",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 3,
+      "reviewer_name": "Adam Albert",
+      "content": "I highlighted the relevant requirements when I made my comment.  Not sure why that doesn't show for you?\n\nThe requirements that don't map here are: 10525-COMP-2665, 10525-COMP-2666, 10525-COMP-2667.   The mapping of 2665, 2666, and 2667 are already correct in the other locations and doesn't need to be moved.",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Need to add:\nSRS IDs associated with this unit: 10525-COMP-2666, 10525-COMP-2667\nto this Software Unit",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Add 10525-COMP-2660, 10525-COMP-2661, 10525-COMP-2662, 10525-COMP-2663, 10525-COMP-2665, 10525-COMP-2666, 10525-COMP-2667",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Add 10525-COMP-2660, 10525-COMP-2661, 10525-COMP-2662, 10525-COMP-2663, 10525-COMP-2665, 10525-COMP-2666, 10525-COMP-2667",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Add 10525-COMP-2660, 10525-COMP-2661, 10525-COMP-2662, 10525-COMP-2663, 10525-COMP-2664, 10525-COMP-2666, 10525-COMP-2667",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Why doesn't this have a 2.2.65.2 section numbering?",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Add 10525-COMP-2660, 10525-COMP-2661, 10525-COMP-2666, 10525-COMP-2667",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3956,
+      "pr_title": "PBI #15171: Display SAS Update (081-10036-02) \u2014 VS17 Light Controls",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Need a file header update",
+      "file_path": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "thread_context": "/document-sets/081-10036/02/constituents/sas_document/document.md",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3964,
+      "pr_title": "Pre-convert SDS Visio diagrams to -draft.puml (34 pages, 2 doc sets)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "\"See Diagram_BootHandler_Boot\"  note is pointing to incorrect block. Should be attached to BootHdlr_Boot. Since this is a draft diagram this fix may or may not need fixed depending on desired outcome of this PR.",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/diagram-powerupstartup-boot-draft.png",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/diagram-powerupstartup-boot-draft.png",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3964,
+      "pr_title": "Pre-convert SDS Visio diagrams to -draft.puml (34 pages, 2 doc sets)",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "All Data Read from EEPROM? should restart at Initialize Time Counter if no",
+      "file_path": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/diagram-powerupstartup-finalinit-draft.png",
+      "thread_context": "/document-sets/081-10035/03/constituents/sds_diagrams/pages/diagram-powerupstartup-finalinit-draft.png",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test case for the pucChecksum parameter being NULL/invalid. Due to the missing test case, it leaves a gap in the application code as the application code does not check for it. Please correct the application code and create test vectors. @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8>",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The test case NullChecksumOutputReturnsFailed tests for null pucChecksum with valid phucData",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should check that the first entry of the tuiCrcTable is still what it was initialized to",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The generation of units tests I ran for this file/function included an idempotent test case as well. Perhaps add that too.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If tuiCrcTable was modified by any of the test cases, this will initialize to a different value than expected. Initialize the tuiCrcTable before calling the InitCRCccittTable. Perhaps add a \"ResetChecksumStubs\" to do that functionality.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In addition this should check against an actual expected result to verify it worked correctly.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In addition this should check against an actual expected result to verify it worked correctly.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In addition this should check against an actual expected result to verify it worked correctly.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "These are the test cases that were generated in a different instance. Please compare the test cases generated here versus those and add ones that are missing.\n\nZeroLengthReturnsStartValue \u2014 Equal start/end address returns CRC start value (0x1D0F)\nSingleZeroByteChangesResult \u2014 CRC over single 0x00 byte produces expected 0xCC9C\nNullTableReturnsStartValue \u2014 NULL table pointer returns CRC start value without processing\nDeterministicForSameInput \u2014 Same data twice both match expected 0x0313\nDifferentDataProducesDifferentCrc \u2014 Two different 4-byte buffers produce distinct expected CRCs\nMultiByteProducesValidResult \u2014 4-byte {0xDE,0xAD,0xBE,0xEF} produces expected 0xCA47\nSingleNonZeroByteProducesValidResult \u2014 Single byte 0x0A produces expected 0x6DD6\nMultiByteVariedDataProducesValidResult \u2014 8-byte mixed sequences produces expected 0x45C8\nMaxSizeVariedDataProducesValidResult \u2014 128-byte ascending pattern produces expected 0x14D2\nMaxSizeDeterministic \u2014 128-byte descending twice both match expected 0xB728\nInvertedRangeReturnsStartValue \u2014 End address before start address returns CRC start value",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "A test case that was generated in a different instance is both parameter pointers being NULL",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to verify the actual output values are correct as well, not just a comparison that they aren't equal.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to verify the actual output values are correct as well, not just a comparison that they aren't equal.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "A test case that was generated in a different instance is zero size returns ok and a valid checksum",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "A test case that was generated in a different instance is same data with different size to verify the size parameter is being utilized.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "What is VS20 Batch 5 tests TC-26 through TC-39?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "[NITPICK] Period should be removed",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "[NITPICK] TEST_GROUP setup and teardown have not been getting the header block, so for consistency amongst files these should be removed.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "TEST_GROUP needs to be on a function by function basis, not the entire file. This was the original \"get unit test working\" test group and should just be removed along with its test cases.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "[NITPICK] Other test files have had a block comment to signify the new test group which makes it nice to easily see the separation of test groups",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> this file is unfortunately very similar to what we were going through on PR3860 where I'm most likely going to leave a lot of comments about missing test cases and structure based upon my quick scroll through the file. It does not cover the functions I indicated needed to be tested, nor does it fully test the ones that are included. I am going to hold off on reviewing this file until we get these major concerns addressed.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This same change was not made to the AllTests.cpp file within ConfigurationContainer_Tests.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Version for all files on this PR are to be 00.02.03.",
+      "file_path": "/Test/Unit/Checksum_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why was a new TEST_GROUP created? These tests should have been incorporated into SwitchInputHndler_CombinedSwitchCallback TEST_GROUP since they go with that function. This would be to align with one TEST_GROUP per function.",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be \"ptkCapturedHandle\"",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be \"nptCapturedCallback\" since it's a function pointer",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be \"tlStubWriteBlockingStatus\"",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "What is TC-11? The TC numbers are used throughout and there's no reference to anything for what they mean, please remove",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "There are functional problems with HwTestUartIntf_Initialize due to the peripheral setup and the initialization routines. These are documented in [PBI15263](https://dev.azure.com/MidmarkEngineering/NGO/_workitems/edit/15263) with a Discussion item for Luke to understand if this is a fix now or fix later issue. @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> do not have AI do anything with this, I just wanted it to be known that there's a separate conversation on whether the application code needs addressed now or later.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Added TODO: Tech Debt comment to the code and will add more information to PBIs for the added TODOs",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The LPUART_* functions should be in fsl_lpuart",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The LPUART stubs should be a part of the fsl_lpuart stub file",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Would like to also see a check that the UsartHandle and callback were not initialized and ring buffer wasn't started.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Would like to also see a check that the UsartHandle and callback were not initialized and ring buffer wasn't started.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Would like to also see a check that the UsartHandle and callback were not initialized and ring buffer wasn't started.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Would like to also see a check that the UsartHandle and callback were not initialized and ring buffer wasn't started.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing tests to verify the ring buffer is started upon successful initialization",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Application code only checks for uiMessageLength > 0 for HwTestUartIntf_Transmit, what happens if a length is passed in that's larger than the size of phucOutgoingMsg?",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Added a TODO: Tech Debt to the code and will be addressed later through future PBIs",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why is a MIDMARK_STATUS__OK return value given when there's an invalid pointer? The function header block for HwTestUartIntf_Transmit indicates __PARAM_VALUE or __FAILED should be returned which is what I would expect.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why is a MIDMARK_STATUS__OK return value given when there's an invalid pointer? The function header block for HwTestUartIntf_Transmit indicates __PARAM_VALUE or __FAILED should be returned which is what I would expect.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should verify the LPUART_WriteBlocking function is not executed.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should verify the LPUART_WriteBlocking function is not executed.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "LPUART_WriteBlocking will never return kStatus_LPUART_TxBusy per the function's implementation and header block",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "LPUART_WriteBlocking will never return kStatus_InvalidArgument per the function's implementation and header block",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Application function header block for HwTestUartIntf_Initialize indicates a lot of inaccurate functionality.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should verify uiLen is still 0 afterwards",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should initialize ucBuf and verify it doesn't change value",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Application function HwTestUartIntf_Receive can overflow phucIncomingMsg",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Added a Tech Debt item to cover this problem",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Application function doesn't zero puiMessageLength which can also contribute to buffer overflows of phucIncomingMsg",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Application function updated to zero the length",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The application does not call HwTestUartIntf_Update from anywhere and I'm not sure what it's for. It probably just needs removed.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Removed HwTestUartIntf_Update from the application files",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "the tkTestUartRxBuffer is utilized in potentially main and interrupt context depending upon how the project is actually setup (polling or interrupt driven). The SDK is setup for polling, but the initialization of the TransferCreateHandle enables the IRQ.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This will be handled as a part of Tech Debt per the polling versus interrupt context in initialization comment",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Some of the case statements are never reached based upon LPUART_TransferHandleIRQ potential return values and there's at least one kStatus_LPUART_IdleLineDetected that is not checked",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be a check to ensure IsSendCompleteReturns false before the second execution of the callback",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If the errors are cleared when Tx is idle, there's the potential for the error to never be seen.",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Left the memset in this location in the application code with a tech debt item to address at some point",
+      "file_path": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_TEST_UART_Interface_Tests/HW_TEST_UART_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Remove tucLoad0033CallCount as it's not pertinent to this function",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Remove tucLoad0034CallCount as it's not pertinent to this function",
+      "file_path": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "thread_context": "/Test/Unit/MMCanMessageHandler_Tests/MMCanMessageHandler_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Is this file needed to be checked in? Is it going to be a living document for each slice?",
+      "file_path": "/orchestration/manifest.md",
+      "thread_context": "/orchestration/manifest.md",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This doesn't detail what is in place for this PR though as many areas of this are incorrect compared to what this PR represents since the AI first did it.",
+      "file_path": "/orchestration/manifest.md",
+      "thread_context": "/orchestration/manifest.md",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Copyright should be 2026",
+      "file_path": "/Application/Code_Application/Checksum.c",
+      "thread_context": "/Application/Code_Application/Checksum.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Copyright should be 2026",
+      "file_path": "/Application/Code_Application/HW_TEST_UART_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_TEST_UART_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I see the memset to clear tkTestUartErrorStatus was removed, but not put in anywhere else. How are errors for the UART cleared?",
+      "file_path": "/Application/Code_Application/HW_TEST_UART_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_TEST_UART_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Wrong version number. Everything on this PR should be 00.02.03",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This comment is not relevant for those looking from previous version to this version and needs to be removed.",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/pin_mux.h",
+      "thread_context": "/Test/Unit/support/host_stubs/pin_mux.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/peripherals.h",
+      "thread_context": "/Test/Unit/support/host_stubs/peripherals.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/MIMXRT1024.h",
+      "thread_context": "/Test/Unit/support/host_stubs/MIMXRT1024.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "kStatus_Success, kStatus_Fail, and kStatus_InvalidArgument are normally in fsl_common.h, so these should be defined there instead of a repeated #ifndef for these items. The comment above is accurate; however, why wouldn't fsl_common.h also be included then?",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_lpuart.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_lpuart.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "kStatus_Success, kStatus_Fail, and kStatus_InvalidArgument are normally in fsl_common.h, so these should be defined there instead of a repeated #ifndef for these items. The comment above is accurate; however, why wouldn't fsl_common.h also be included then?",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_lpi2c.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_lpi2c.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_lpi2c.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_lpi2c.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_iomuxc.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_iomuxc.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change should be v00.02.03",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_device_registers.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_device_registers.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why is a Qt_QML check being applied to a non Qt/QML project?",
+      "file_path": "/Test/Planning/build-16039-qms-findings.txt",
+      "thread_context": "/Test/Planning/build-16039-qms-findings.txt",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This isn't really a \"Planning\" file, but an output file of checks ran. Is the planning folder the place for this file, or would this be better suited somewhere else?",
+      "file_path": "/Test/Planning/build-16039-qms-findings.sarif",
+      "thread_context": "/Test/Planning/build-16039-qms-findings.sarif",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The planning files are fine, but this is not a planning file. This is an output file from what I can tell and now there's multiples (e.g. build-16039-qms-findigs and build-16126-qms-findings). I think having these output files in the same place as planning documents is confusing.",
+      "file_path": "/Test/Planning/build-16039-qms-findings.sarif",
+      "thread_context": "/Test/Planning/build-16039-qms-findings.sarif",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "If \"fsl_lpuart\" is needed why isn't the file directly included? All includes should be explicitly included so as to not have dependencies.",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Includes should all be under the original include heading instead of in a different include area",
+      "file_path": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "thread_context": "/Test/Unit/support/host_stubs/fsl_common.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This file shows no changes, so I don't know why it's included in this PR. Please revert the changes and remove from PR unless a reason can be provided for why it was included.",
+      "file_path": "/Test/Unit/InputHandler_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/AllTests.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The version number should not have changed as the file did not change. It was already released as 00.02.02. The version number only changes if a change was made to the file after the file is already released, at which point the change log would then have what changed as well.",
+      "file_path": "/Test/Unit/InputHandler_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This file shows no changes, so I don't know why it's included in this PR. Please revert the changes and remove from PR unless a reason can be provided for why it was included.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The version number should not have changed as the file did not change. It was already released as 00.02.02. The version number only changes if a change was made to the file after the file is already released, at which point the change log would then have what changed as well.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Doesn't have the expected indentation. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Bill McCroskey",
+      "content": "Rewrite or refactor this function as it goes 6 or more levels deep in control logic and is a time sink to test with any unit test method.",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Could it be written more concise? Yes. Does it functionally get the job done? Yes. Due to the nature of where we are on this project, the refactor will not be done at this point in time.",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 3,
+      "reviewer_name": "Bill McCroskey",
+      "content": "Tag it as TODO and toss in a PBI.",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 4,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "<b>Work item created:</b><br><a href=\"/MidmarkEngineering/NGO/_workitems/edit/15326/?view=edit\">Configuration Container CfgCntnr_VerifyAndObtainHpDockCfgInfo</a><br><br>",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The header block for this function indicates that the parameters are using the variable types of the memset function instead of Midmark defined values. Please change back.",
+      "file_path": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "thread_context": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> this comment was not addressed at this site or the function declaration (both locations). Changing the parameter type back to what it was will eliminate the change in code that occurred as well.",
+      "file_path": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "thread_context": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 5,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why was the entire function header block updated? I like the original version better as it clearly and explicitly explained that the Midmark types were not being used.",
+      "file_path": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "thread_context": "/Application/Code_Application/SerialDiagnosticsHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3935,
+      "pr_title": "VS20: Hosted unit tests for Setting Dock Position Control (all 11 batches, 174 TCs)",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This function is supposed to be removed as it's not called from anywhere and got removed from the application. Looks like it got missed in the _Test.cpp.",
+      "file_path": "/Test/Unit/SerialDiagnosticsHandler_Tests/SerialDiagnosticsHandler_Test.cpp",
+      "thread_context": "/Test/Unit/SerialDiagnosticsHandler_Tests/SerialDiagnosticsHandler_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3945,
+      "pr_title": "Bake Git SHA and branch into firmware across all build paths",
+      "comment_id": 1,
+      "reviewer_name": "Jared Burton",
+      "content": "If I understand correctly, this exit step (and the proceeding changes) was not added for the Git steps. If that's true, could we remove them to be consistent with other repositories Release.bat?",
+      "file_path": "/Application/Release.bat",
+      "thread_context": "/Application/Release.bat",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3945,
+      "pr_title": "Bake Git SHA and branch into firmware across all build paths",
+      "comment_id": 3,
+      "reviewer_name": "Jared Burton",
+      "content": "Ok, thanks for the explanation. It definitely sounds more optimal, and like you said, it'll be less likely to let failures silently pass through. We can go ahead and keep them then.",
+      "file_path": "/Application/Release.bat",
+      "thread_context": "/Application/Release.bat",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change was made without file header block being updated.",
+      "file_path": "/Application/Code_Application/ErrorHandler.h",
+      "thread_context": "/Application/Code_Application/ErrorHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Can we get the indentation to match the latest entries of the file header block change log? It's not a huge deal if not, but the 20-73-RF-00010 section 2.7 example shows the indentation. It appears as though it was able to be done for HandpieceHandler.h.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "What is this added code for? The only reason I can see this needing to be added is if switching from a 6 to a 4 handpiece dock configuration and needing to clear out the some of the variables (as this is not clearing out everything). If this is needed, add commenting as to why it's here and what it's doing.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This comment is now applicable to 1978- 1991.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 5,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Comment added and appears correct.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Are the unit test files on this PR directly copies from the MAS branch and updated? I see for example, SwitchInputHandler_Test has my name as author, but the change log doesn't have what's in there for the MAS branch. Same thing with some of the application files, such as this one where the file changes are exactly what were on MAS branch and the file header block here is different (e.g. missing author, change log entry is different).",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing file header block update. Which should resemble the MAS branch as the exact changes were made here as there.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.h",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This change wasn't actually done. If this was a copy from MAS branch then this needs to resemble that branch's file.",
+      "file_path": "/Application/Code_Application/InputHandler.c",
+      "thread_context": "/Application/Code_Application/InputHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This seems to be a combination of Set Dock Config branch information and MAS branch file information. I think it's technically correct, but there's a mismatch between the two branches file header blocks now. We'll have to work out a method to allow for files across branches to have the same changes.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "When this guard was put in place on the MAS branch a large comment was put in place to represent what this is doing. Please add that same comment here.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "When this guard was put in place on the MAS branch a large comment was put in place to represent what this is doing. Please add that same comment here.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.h",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File header block wasn't updated for change. Recommend to just take header block from MAS since the same changes were made.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "When this guard was put in place on the MAS branch a large comment was put in place to represent what this is doing. Please add that same comment here.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler.h",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "File header block wasn't updated for change. Recommend to just take header block from MAS since the same changes were made.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler.h",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change wasn't actually made. Should match the MAS branch version of this file.",
+      "file_path": "/Application/Code_Application/SwitchInputHandler.h",
+      "thread_context": "/Application/Code_Application/SwitchInputHandler.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing tests for CfgCntnr_SetDefaultValues.\n\nNOTE: These should fail as the code is not correct. This will come about as a part of the code reivew.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "TEST_GROUP is supposed to be per function, not entire file",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "For the Set Dock Config slice all of the functions within ConfigurationContainer should be tested. Please update so each function is adequately tested.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "For MAS and the skill I created for MAS, I had it not put the '.' as they are not needed unless there's a complete sentence.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 4,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be removed from @return lines as well",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I like how the MAS files have the comment block indicating which function is being tested and then Tests to group the tests together with a comment. Not required, but is a nicety for clarity.",
+      "file_path": "/Test/Unit/HandpieceHandler_Tests/HandpieceHandler_Test.cpp",
+      "thread_context": "/Test/Unit/HandpieceHandler_Tests/HandpieceHandler_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This function, UpdateHandpieceDockInformation, has nothing to do with Setting Dock Configuration in relation to the requirements. In fact, nothing in Handpiece Handler relates to setting dock configuration other than utilizing the information to handle the handpieces.\n\nThis can stay in here, but wanted to inform of scope.",
+      "file_path": "/Test/Unit/HandpieceHandler_Tests/HandpieceHandler_Test.cpp",
+      "thread_context": "/Test/Unit/HandpieceHandler_Tests/HandpieceHandler_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing functionality from NV24C64LV which is what actually handles the storing to memory per the requirements. The storing to memory is done via I2C communication to the EEPROM, so technically all the I2C memory writes and reads need to be covered as well. @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> Let's discuss before we go too far into this to understand which slice we want some of that functionality to be contained within.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> we discussed the boundaries during standup and said we wanted it all the way through, so including the NV24C64LV and I2C would be a part of the functionality needing tested since that is a part of implementation required to meet the requirements for this slice.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the CAN messages that are to be sent (e.g. Func Code 0032, 0033, 0034) in the MMCanMessageHandler_NGO and MMCanMessageHandler files.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "It appears as though the coverage report output got broken again as when I click on a file it doesn't show the coverage.",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 2,
+      "reviewer_name": "Micah Rairdon",
+      "content": "Should be fixed now @<8CA4B324-34F3-65D1-8071-F015C486D9C5>",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing Shami as that's the initials in the change log",
+      "file_path": "/Application/Code_Application/ErrorHandler.h",
+      "thread_context": "/Application/Code_Application/ErrorHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need 2026 in Copyright",
+      "file_path": "/Application/Code_Application/ErrorHandler.h",
+      "thread_context": "/Application/Code_Application/ErrorHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> Project does not build with the changes made. Attached is the build log from the MCUXpresso build.[PR3860_MCUXpressoBuildLog.txt](https://dev.azure.com/MidmarkEngineering/94021925-a672-463e-b0f1-b3d8e3fd7205/_apis/git/repositories/f2f76b5a-a912-470e-be11-eb4d51f00793/pullRequests/3860/attachments/PR3860_MCUXpressoBuildLog.txt)",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per 20-73-RF-00010 section 1.1.5 the #include <string> should be first in the list and then #include \"HandpieceHandler.h\"",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation is to be mcCurrentDriveAirPressure",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In this instance the variable type needed to be changed to U32 and the Hungarian notation staying at tulBienAirMissedStatusMsgDelayTimer in order to use it as a timeout based upon the timer instead of a counter like the other variables like it.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The spaces before the comments in cases statements make the case statement hard to read. If it's a  /*lint -fallthrough */ I don't recommend the spaces as it's hard to read. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7> this would be a tooling update.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This was not fixed in all instances of this file and have made comments in areas that are not addressed.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7>  another opportunity for readability would be to update the tool such that the space between a case statement and a comment is not there as it's harder to read with the space.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This did not appear to get corrected as lines 1142 and 1149 above this still have spaces as do other case statements with comments later in this file.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In other files the /*lint ... */ comments are above the MULTI_MODULE PRECOMPILER COMMANDS comment",
+      "file_path": "/Application/Code_Application/HandpieceHandler.h",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Invalid hungarian notation...should be pmucData.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Still not corrected, but Antonio's comment above covers the concern, so resolving this thread.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Invalid hungarian notation. Unsure why it added an extra T.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Invalid hungarian notation. Unsure why it added an extra T.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per 20-73-RF-00010 section 1.1.5 the #include <stdio.h> and #include <string> should be first in the list and then #include \"HW_MMCAN_Interface.h\" @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This should be right after INTERNAL DEFINES comment block @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Having the SDK files grouped before all the application files is ideal so if an SDK or micro change is performed they are easier to change out. So fsl_flexcan.h, peripherals.h and pin_mux.h need to go back to where they were. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MMCAN1_FLEXCAN_IRQHANDLER and MMCAN2_FLEXCAN_IRQHANDLER should be removed from under INTERNAL_FUNTION DECLARATIONS comment block because they are changing an interrupt function that is defined in the peripherals tools within MCUXpresso.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The hungarian notation for this should be pkRxMbFrame.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing Shami as he made the last change in the change log.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "There should be a space between sizeof and the parenthese (e.g. sizeof ( CLEAR_MEMORY_MESSAGE_DATA_TYPE) @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be STATIC as this function should be included in unit tests.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be STATIC as this function should be included in unit tests.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Not sure why it added this fallthrough as the lint fallthrough is already present. This first one without the lint needs removed.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why were the braces added? They are not needed for this and should not have been changed.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7> can you address this in the Test_Tools",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing ProcessNgoRequest.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This should be right after INTERNAL DEFINES comment block",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per 20-73-RF-00010 section 1.1.5 the #include <stdio.h> and #include <string> should be first in the list and then #include \"MMCanMessageHandler_NGO.h\"",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per 20-73-RF-00010 section 1.1.5 the #include <string> should be first in the list and then #include \"MMCanMessageHandler.h\"",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This is the exact function that is being tested. Using the exact function to check against the function is not actually testing the application function. @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test case for the third parameter being null (e.g. what happens if pucChecksum is NULL...currently will fail as the application code doesn't check for it. @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for an huiSize that is larger than 4. The application has persistent data stored up to sizes of 128 so would expect to see a size closer to that to ensure can handle varying larger sizes.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I would expect the ucTypes to be initialized to something since it's what is being compared against to ensure the value actually gets set to the default value. Should this be done more like DefaultIlluminatedTurbineCountIsZero test case to ensure the variables are actually updated since CfgCntnr_SetDefaultValues is what is called as a part of the setup for this test case?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should this be done more like DefaultIlluminatedTurbineCountIsZero test case to ensure the variables are actually updated since CfgCntnr_SetDefaultValues is what is called as a part of the setup for this test case?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should this return value be verified before executing the set default values to ensure the setting actually took place?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Since CfgCntnr_SetDefaultValues is executed as a part of the setup shouldn't this be done more like DefaultIlluminatedTurbineCountIsZero test case to ensure the variables are actually updated since CfgCntnr_SetDefaultValues is what is called as a part of the setup for this test case?",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the Number of Bien Air motors and the Bien Air motor info array getting defaulted.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the following functionality (items not marked off are missing test coverage). These could be implemented as a part of existing test cases based upon looking at the values returned or new test cases to explicitly test just this item:\n\n**a. Invalid parameter pointers**\nThese test cases are covered just not under the correct test case comment block and need to be moved to be with these test cases.\n- [x] i. Invalid pointer second parameter (phucHandpieceTypeArray)\n- [x] ii. Invalid pointer third parameter (peStatus)\n- [x] iii. Invalid pointer forth parameter (pkHpInfo)\n\n**b. Number of handpieces**\n- [ ] i. 4 handpieces\n- [ ] ii. 6 handpieces\n- [x] iii. Invalid handpieces\n\n**c. Air turbines**\n- [ ] i. 0 illuminated air turbines\n- [X] ii. 1 illuminate air turbine\n- [ ] iii. 3 illuminated air turbine\n- [X] iv. Invalid number of air turbines\n\n**d. Scaler**\n- [ ] i. 0 scalers\n- [X] ii. 1 scaler\n- [X] iii. Invalid number of scalers\n\n**e. Bien Air**\n- [ ] i. 0 Bien Air\n- [ ] ii. 1 Bien Air\n- [ ] iii. 2 Bien Air\n- [ ] iv. Invalid number of Bien Air\n\n**f. Dock position 0**\n- [ ] i. None\n- [ ] ii. Syringe Air only\n- [ ] iii. Syringe Air Water\n- [X] iv. Invalid handpiece type\n\n**g. Invalid handpiece type**\n- [X] i. Dock posn 1\n- [ ] ii. Dock posn 2\n- [ ] iii. Dock posn 3\n- [ ] iv. Dock posn 4\n- [ ] v. Dock posn 5",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Antonio Fiori",
+      "content": "Invalid Hungarian notation still. The correct notation should be pmucData as stated previously.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Antonio is correct, the correct hungarian notation is to be \"pmuc\" as pointers are first in the order",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 4,
+      "reviewer_name": "Micah Rairdon",
+      "content": "Pushed a fix for the QMS_Checks to catch this stuff [here](https://dev.azure.com/MidmarkEngineering/NGO/_git/Test_Tools/commit/b48cceab9ab9594cc0bde7216bdc15b134824780?refName=refs%2Fheads%2Fmain)",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should check that the number of handpieces is 4.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Expected value should be the TEST_EXPECTED_DEFAULT_HANDPIECE_COUNT",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "In all of the invalid cases, should verify the kHandpieceInfo data is all defaults to verify no partial data is returned.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for: when the number of handpieces is 6",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test case needs to be under the header for the CfgCntnr_VerifyAndObtainHpDockCfgInfo test cases so the test cases are all grouped together.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test case needs to be under the header for the CfgCntnr_VerifyAndObtainHpDockCfgInfo test cases so the test cases are all grouped together.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This test case needs to be under the header for the CfgCntnr_VerifyAndObtainHpDockCfgInfo test cases so the test cases are all grouped together.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7>  the AI didn't start putting in these header blocks until here. If the header block is going to be here it needs to be properly populated. Or since it's not in any of the other test groups, it probably could just be removed. This is the case for further down TEST_GROUP items as well.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7>  the AI didn't start putting in these header blocks until here. If the header block is going to be here it needs to be properly populated. Or since it's not in any of the other test groups, it probably could just be removed. This is the case for further down TEST_GROUP items as well.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "\"akIllum\" is incorrect hungarian notation. Should be \"kIllum\". The AI has a tendency to follow real hungarian notation instead of our modified notation. It add the 'a' to all arrays, so perhaps explicitly tell it to stop doing this. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7>",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Dock position 0 is a valid position, which is what this would set the positions to. Since the set is setting all of the array indices, need to start with a value that is invalid such that it can be seen that a valid position is set for all array indices.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Don't use magic numbers",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to check all array indices since the function is to set all array indices to what is passed in.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the following:\n- [ ] CfgCntnr_GetIllumData second parameter pointer being invalid/null\n- [ ] CfgCntnr_SetIllumData first parameter pointer being invalid/null\n- [ ] Setting and retrieving the maximum number of allowed air turbines.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Same comments for this entire test case as what was there for GetIllumData/SetIllumData test cases.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the following:\n\n- [ ]  CfgCntnr_GetBienAirMotorData second parameter pointer being invalid/null\n- [ ]  CfgCntnr_SetBienAirMotorData first parameter pointer being invalid/null\n- [ ]  Setting and retrieving the less than the number of allowed Bien Air handpieces to verify the entire array is populated/returned no matter what.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Should be \"CfgCntnr_UserSettingsGetData Tests\" as it's only testing the Get portion as Set is done below.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to test all areas are default settings, not just handpiece count, this way it's verified that each of the functions is executed and not just the one",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing detailed description portion of header block",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test case for if the data is not default data to verify it's not just returning defaults, but the actual changed values",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The other array indices for mucHandpieceTypeArray have to be initialized to something valid otherwise, this may fail.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to have checks to ensure the user settings data was actually set.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Need to check dock config status value (eDockStatus)",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Ideally have checks to ensure the data wasn't changed",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to check more than just the handpiece count as there is more data being stored than that and the other information needs to be verified to be set/returned as well.",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test for the first parameter pointer being invalid/null (phkUserSettingsData)",
+      "file_path": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "thread_context": "/Test/Unit/ConfigurationContainer_Tests/ConfigurationContainer_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Indentation didn't get updated",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The second and third lines need to be indented per the coding standard checks",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missed this for MAS, but for dock switches these test cases are only testing low to high and are missing high to low test cases",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Indentation didn't get updated",
+      "file_path": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The second and third lines need to be indented per the coding standard checks",
+      "file_path": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_I2C_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Indentation didn't get updated",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The second and third lines need to be indented per the coding standard checks",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to match the develop branch/11983-MasterAirSwitch branch as the change log does not contain MKV change, but has Maria Vanderhorst in author list",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/SwitchInputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Indentation was not corrected",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Per the coding standard checks, the second and third lines of the change log sentence should be indented.",
+      "file_path": "/Test/Unit/SwitchInputHandler_Tests/AllTests.cpp",
+      "thread_context": "/Test/Unit/SwitchInputHandler_Tests/AllTests.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The only item really changed since MAS is a comment on line 53",
+      "file_path": "/Test/Unit/support/host_stubs/pin_mux.h",
+      "thread_context": "/Test/Unit/support/host_stubs/pin_mux.h",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "The include needs to be in the includes section",
+      "file_path": "/Test/Unit/support/host_stubs/peripherals.h",
+      "thread_context": "/Test/Unit/support/host_stubs/peripherals.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to match the develop branch/11983-MasterAirSwitch branch as the change log does not contain MKV change, but has Maria Vanderhorst in author list",
+      "file_path": "/Test/Unit/support/host_stubs/MIMXRT1024.h",
+      "thread_context": "/Test/Unit/support/host_stubs/MIMXRT1024.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to match the develop branch/11983-MasterAirSwitch branch as the change log does not contain MKV change, but has Maria Vanderhorst in author list",
+      "file_path": "/Test/Unit/support/host_stubs/HW_Interface.h",
+      "thread_context": "/Test/Unit/support/host_stubs/HW_Interface.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Header block needs to be updated with another entry for version 00.02.02 to accommodate the changes being made (e.g. new I2C variables)",
+      "file_path": "/Test/Unit/support/host_stubs/peripherals.h",
+      "thread_context": "/Test/Unit/support/host_stubs/peripherals.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Incorrect hungarian notation. should be tuiAdsNotifyCount (which is what it was in the MAS branch)",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why was LED functionality added? It's not a part of this slice. When it is added in, the application code needs updated such that it's not using the GPIO_PortSet and GPIO_PortClear as the other functions use the PinWrite and PinClear, which is more suitable.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Why was LED functionality added? It's not a part of this slice. When it is added in, the application code needs updated such that it's not using the GPIO_PortSet and GPIO_PortClear as the other functions use the PinWrite and PinClear, which is more suitable.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "the AI didn't start putting in these header blocks until here. If the header block is going to be here it needs to be properly populated. Or since it's not in any of the other test groups, it probably could just be removed. This is the case for further down TEST_GROUP items as well.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This did not get addressed fully and is still present on line1019 and 1025",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "the AI didn't start putting in these header blocks until here. If the header block is going to be here it needs to be properly populated. Or since it's not in any of the other test groups, it probably could just be removed. This is the case for further down TEST_GROUP items as well.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "covered in previous comment, so resolving this one.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7>  and @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8>  these new test cases are missing detailed description portion of header blocks throughout this file. Why is it missing them again?",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> not sure how handpiece enable, LED, or the miscellaneous readers got included in the unit tests, but the tests for these portions of the file are not needed for set dock config. Can either keep in or take out. Since they're here and I looked at them, might as well keep them, but they don't pertain to this slice.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "@<38009A01-10F1-6D54-A1C7-B0784FD54BE7> Functions are supposed to be in their own test group. The individual test group per function was not adhered to very well in this file. There were some logical groupings which is fine, just not following what we set out to do.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Missing test cases for the opposite polarity for each of these miscellaneous reader group test cases.",
+      "file_path": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_GPIO_Interface_Tests/HW_GPIO_Interface_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Needs to have change log of MAS branch",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Incorrect hungarian notation should be tuiStub... like what it was before",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Incorrect hungarian notation should be tuiStub... like what it was before",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Incorrect hungarian notation should be tfStub... like what it was before",
+      "file_path": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "thread_context": "/Test/Unit/InputHandler_Tests/InputHandler_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Change log needs to align with MAS",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be ptk",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be ptk",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be ptk",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Hungarian notation should be ptk. Change in all instances.",
+      "file_path": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "thread_context": "/Test/Unit/HW_MMCAN_Interface_Tests/HW_MMCAN_Interface_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "These return values do not align with the code implementation. The failure paths are technically swapped. In the code, eStatus needs to be initilized to MIDMARK_STATUS__RANGE and the else needs to be changed to eStatus =  MIDMARK_STATUS__FAILED",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "These spaces did not get addressed.",
+      "file_path": "/Application/Code_Application/HandpieceHandler.c",
+      "thread_context": "/Application/Code_Application/HandpieceHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Changes were made to the file without the header block being updated",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Spacing between case statement and comment, especially PC-Lint comments should not occur to allow for better readability. Correct in entire file.",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 2,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This was not fully addressed",
+      "file_path": "/Application/Code_Application/HW_I2C_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_I2C_Interface.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Changes were made to the file without the header block being updated",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Spacing between case statement and comment, especially PC-Lint comments should not occur to allow for better readability. Correct in entire file.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This was not fully addressed",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "CAN 2 is not for this slice, so unsure why it's being handled. It can stay, but I was just curious.",
+      "file_path": "/Application/Code_Application/HW_MMCAN_Interface.h",
+      "thread_context": "/Application/Code_Application/HW_MMCAN_Interface.h",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Spacing between case statement and comment, especially PC-Lint comments should not occur to allow for better readability. Correct in entire file.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "This change block does not reflect from a high-level the extent of the changes and appears to be from before other changes were made. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7> is there a way to update the Test_Tools such that as changes are made this header block is interrogated to see if it from a high-level covers the changes.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 3,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "[SUGGESTION] @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> it'll be fine and does not need fixed right now, but it would be nice if we could get the AI to follow the rules I thought we had in place about putting different sentences/concepts on different lines.  In this instance it's different sentences.  It'll make it easier to follow what was changed (reading a big block paragraph is less likely to be read and understood than bullet points).",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "Spacing between case statement and comment, especially PC-Lint comments should not occur to allow for better readability. Correct in entire file.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "I don't think having a checksum that is the same as all of the data is a good example to use for unit testing as it could be construed as the function is returning the data byte.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "From a formatting perspective the first parameter would be on the same line as the parentheses and the rest of the parameters would be lined up with the first parameter on subsequent lines. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7> would this be a Test_Tools update?",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 2,
+      "reviewer_name": "Micah Rairdon",
+      "content": "Yep, we could add a new rule for this.",
+      "file_path": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "thread_context": "/Test/Unit/Checksum_Tests/Checksum_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "[SUGGESTION[ I've noticed this in a couple of the file header blocks of what changed, is it's referencing a previous commit for the change instead of the file that was started with for the change. For example, \"removed unnecessary braces on ROLL_BACK case\", one of the commits the braces were added as they were never there in the first place, and then they were removed. It'll be really confusing to read a change log that doesn't align with what was actually changed from the previous \"version\", but what changed from some other commit. @<38009A01-10F1-6D54-A1C7-B0784FD54BE7> @<1D73B018-DAA6-66BD-B3DD-0A75A76B48B8> not for this PR, but something to consider for future.",
+      "file_path": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "thread_context": "/Application/Code_Application/MMCanMessageHandler_NGO.c",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MIDMARK_STATUS__FAILED can never be returned due to implementation. Suggest to initialize eStatus to MIDMARK_STATUS__RANGE and remove the else. Also remove MIDMARK_STATUS__FAILED from header block",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MIDMARK_STATUS__FAILED can never be returned due to implementation. Suggest to initialize eStatus to MIDMARK_STATUS__RANGE and remove the else. Also remove MIDMARK_STATUS__FAILED from header block",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MIDMARK_STATUS__FAILED can never be returned due to implementation. Suggest to initialize eStatus to MIDMARK_STATUS__RANGE and remove the else. Also remove MIDMARK_STATUS__FAILED from header block",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MIDMARK_STATUS__FAILED can never be returned due to implementation. Suggest to initialize eStatus to MIDMARK_STATUS__RANGE and remove the else. Also remove MIDMARK_STATUS__FAILED from header block",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3860,
+      "pr_title": "Add VS20 setting dock position Control hosted tests",
+      "comment_id": 1,
+      "reviewer_name": "Maria Vanderhorst",
+      "content": "MIDMARK_STATUS__FAILED can never be returned due to implementation. Suggest to initialize eStatus to MIDMARK_STATUS__RANGE and remove the else. Also remove MIDMARK_STATUS__FAILED from header block",
+      "file_path": "/Application/Code_Application/ConfigurationContainer.c",
+      "thread_context": "/Application/Code_Application/ConfigurationContainer.c",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "This should be a standalone test, and therefore should verify the contents of the Error (and not rely on the previous test).  Please add verification steps the same as lines 178-182 above.",
+      "file_path": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "Although I understand the desire to make this short so that the tests can cycle through quickly, this is only testing the sequence functionality and not the actual performance portion of the requirement for a stuck button timeout of 30s.   If we want to shorten all the testing for functionality, I'm okay with that, but there should at least be an actual test that ensures we adhere to the performance portion of the requirement.",
+      "file_path": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 4,
+      "reviewer_name": "Adam Albert",
+      "content": "Just trying to figure this \"solution\" out.  In the context of these unit tests, Dims.userInputMotionTimeout_MS will  never  be 30 seconds, right?   The idea of this final test is that if the value of the light button under test's interval is equal to the Dims value, then it will function correctly in the real world?  I don't see how this test proves anything, as the Dim is overridden for all unit tests (including the newest test).  If I hardcode the interval value in the NGO source code such that the light button stuck timer interval = 200ms, then this new test will pass with the all the unit tests, but be more than completely wrong in production (it will be hardcoded to 200ms).\n\nNow that there is code to extract out the Stuck Button Timer, it would be better to not override any Dim values, allow the button to initialize with the production Dim value (30 s), extract out the button, and then set the interval to whatever test value (200 ms) is desired for the CLI unit tests.   Of course, the final test of comparing the extracted interval to the production Dim value would not touch the interval on the extracted button timer; it would only compare it.",
+      "file_path": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 6,
+      "reviewer_name": "Adam Albert",
+      "content": "Sorry, maybe I'm not following because it's so late.   I see the changes/additions in LightButton_TimerBinding_Test.qml, but I still don't see how this works.  Dims.qml overrides the 30,000 ms value with 200 ms.  I see how that helps in this file, but how does LightButton_TimerBinding_Test.qml pass if it also uses the overridden Dims?  The comparison of the Dims to 30,000 will fail, won't it?",
+      "file_path": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "thread_context": "/Test/Unit/QtQuickTest/lightbutton/LightButton_Test.qml",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "USER_INPUTS_PERIODIC_QTRY_TIMEOUT_MS used here is based on USER_INPUTS_MSG_PERIODIC_RATE_MS, whose value is hard coded in this file (line 62 currently).  The comment at time of definition is \"matches USER_INPUTS_MSG_PERIODIC_RATE_MS in chairandlightpresenter.cpp (180 ms).\"   Although that is true, if the source code is ever changed away from 180 ms, then the value used in these unit tests is incorrect.",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/chairandlightpresenter_send_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/chairandlightpresenter_send_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "The previous test looks at all button states in the Assert; why does this one only look at light--pressed values?",
+      "file_path": "/Test/Unit/QtTest/userinputsmessage/userinputsmessage_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/userinputsmessage/userinputsmessage_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Need file header update if any changes are made",
+      "file_path": "/Application/Sources/chairandlightpresenter.cpp",
+      "thread_context": "/Application/Sources/chairandlightpresenter.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Need file header update",
+      "file_path": "/Test/Unit/QtTest/chairandlight/chairandlight_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlight/chairandlight_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why is this function doing nothing? If it is supposed to do nothing, at least give a justification in the header as to why it does nothing",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why is this function doing nothing? If it is supposed to do nothing, at least give a justification in the header as to why it does nothing",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why is this function doing nothing? If it is supposed to do nothing, at least give a justification in the header as to why it does nothing",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why is this function doing nothing? If it is supposed to do nothing, at least give a justification in the header as to why it does nothing",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why is this function doing nothing? If it is supposed to do nothing, at least give a justification in the header as to why it does nothing",
+      "file_path": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "thread_context": "/Test/Unit/QtTest/chairandlightpresenter_send/presenter_send_stubs.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3960,
+      "pr_title": "VS17: Light Controls \u2014 Hosted Unit Tests (TC-VS17-001..047)",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Justification for magic numbers?",
+      "file_path": "/Test/Unit/QtTest/lightinformationmessage/lightinformationmessage_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/lightinformationmessage/lightinformationmessage_Test.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "There's a lot more changes than just new constructor, so I think this message should contain some description of these changes",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Is this the only place where PrivateData::stateChanged is connected to anything? Should we remove this signal completely?",
+      "file_path": "/Application/Sources/handpiecedock.cpp",
+      "thread_context": "/Application/Sources/handpiecedock.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Please add yourself to authors list",
+      "file_path": "/Application/Sources/handpiecelistmodel.cpp",
+      "thread_context": "/Application/Sources/handpiecelistmodel.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Please add yourself to authors list",
+      "file_path": "/Application/Sources/handpiecedock.cpp",
+      "thread_context": "/Application/Sources/handpiecedock.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Please add yourself to authors list",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Please add yourself to authors list",
+      "file_path": "/Application/Headers/handpiecelistmodel.h",
+      "thread_context": "/Application/Headers/handpiecelistmodel.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Oleksandr Moliavko v",
+      "content": "Please add yourself to authors list",
+      "file_path": "/Application/Headers/handpiecepresenter.h",
+      "thread_context": "/Application/Headers/handpiecepresenter.h",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Need to update file header to include return value",
+      "file_path": "/Application/Sources/handpiecedock.cpp",
+      "thread_context": "/Application/Sources/handpiecedock.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Need to update file header to include return value",
+      "file_path": "/Application/Sources/handpiecedock.cpp",
+      "thread_context": "/Application/Sources/handpiecedock.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Is it appropriate to make functionality/bugfixes/general code changes within a PR aimed at creating/updating unit tests?",
+      "file_path": null,
+      "thread_context": "general",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "It seems odd to make this change for only these signal/slot instead of all. This should maybe be addressed across the project if it is a needed change",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 3,
+      "reviewer_name": "Jason Siefring",
+      "content": "I would just like context as to why this change was added in the first place.",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 5,
+      "reviewer_name": "Jason Siefring",
+      "content": "Open to other reviewer's opinions on this point. For now I will approve with suggestions.",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "clarification"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Combine this conditional for simplicity.",
+      "file_path": "/Application/Sources/handpiecepresenter.cpp",
+      "thread_context": "/Application/Sources/handpiecepresenter.cpp",
+      "category": "minor_suggestion"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Not seeing precondition that sets it to 6 handpiece docks?",
+      "file_path": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "Why aren't we checking all dock position's validity?",
+      "file_path": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "No function headers present in this file.",
+      "file_path": "/Test/Unit/QtTest/handpiecepresenter/handpiecepresenter_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/handpiecepresenter/handpiecepresenter_Test.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Jason Siefring",
+      "content": "No function headers.",
+      "file_path": "/Test/Unit/QtTest/handpiecepresenter/presenterdependencies_stub.cpp",
+      "thread_context": "/Test/Unit/QtTest/handpiecepresenter/presenterdependencies_stub.cpp",
+      "category": "nitpick_style"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "We should not be created new code paths in order to run unit tests.  The unit tests should work with the code as is, or the worked-around code won't get tested.",
+      "file_path": "/Application/Headers/handpiecepresenter.h",
+      "thread_context": "/Application/Headers/handpiecepresenter.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "We should not be changing code in order to run unit tests.  The unit tests should work with the code as is.",
+      "file_path": "/Application/Headers/handpiecelistmodel.h",
+      "thread_context": "/Application/Headers/handpiecelistmodel.h",
+      "category": "significant_issue"
+    },
+    {
+      "pr_id": 3857,
+      "pr_title": "Add Dock Configuration Display unit tests",
+      "comment_id": 1,
+      "reviewer_name": "Adam Albert",
+      "content": "What requirements drove these unit tests?  There are no Display-side requirements for the Dock Configuration vertical slice.",
+      "file_path": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "thread_context": "/Test/Unit/QtTest/handpiecedock/handpiecedock_Test.cpp",
+      "category": "significant_issue"
+    }
+  ]
+}

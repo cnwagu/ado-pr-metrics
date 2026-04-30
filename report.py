@@ -251,9 +251,9 @@ def _build_comment_analysis_summary(
 
     classified_total = len(classified)
     categories = []
-    category_order = ["nitpick_style", "minor_suggestion", "significant_issue", "clarification"]
+    category_order = ["significant_issue", "minor_suggestion", "clarification", "nitpick_style"]
     category_labels = {
-        "nitpick_style": "Nitpick / Style",
+        "nitpick_style": "Style / Standard",
         "minor_suggestion": "Minor Suggestion",
         "significant_issue": "Significant Issue",
         "clarification": "Clarification",
